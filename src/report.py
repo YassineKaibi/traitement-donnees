@@ -9,6 +9,7 @@ from .results import TIMINGS_FILE, read_json
 R = config.RESULTS_DIR
 FORMATS = {
     "f3": lambda v: f"{v:.3f}",
+    "f4": lambda v: f"{v:.4f}",
     "pct": lambda v: f"{100 * v:.1f}%",
     "int": lambda v: str(int(v)),
     "raw": lambda v: str(v),
@@ -155,10 +156,10 @@ def features(d: Doc) -> None:
           f"{d.num(a, 'emojis', 'train_rows_with_emoji_by_source', 'poems', fmt='int')}.", "",
           f"Ablations on validation, one change at a time on the selected configuration (section 4). A variant is adopted only if "
           f"it raises validation macro-F1 by at least {d.num(a, 'min_gain', fmt='raw')}.", "",
-          "| variant | val macro-F1 | change vs base | SemEval val macro-F1 | adopted |", "|---|---|---|---|---|",
+          "| variant | val macro-F1 | change vs base (4 decimals, compared with the threshold) | SemEval val macro-F1 | adopted |", "|---|---|---|---|---|",
           f"| none (base) | {d.num(a, 'base', 'macro_f1')} | | {d.num(v, 'best', 'by_source_macro_f1', 'semeval')} | |")
     for name in ("stem", "no_hashtags", "+emojis"):
-        d.add(f"| {name} | {d.num(a, 'ablations', name, 'macro_f1')} | {d.num(a, 'ablations', name, 'delta_macro_f1', fmt='f3')} | "
+        d.add(f"| {name} | {d.num(a, 'ablations', name, 'macro_f1')} | {d.num(a, 'ablations', name, 'delta_macro_f1', fmt='f4')} | "
               f"{d.num(a, 'ablations', name, 'by_source_macro_f1', 'semeval')} | "
               f"{'yes' if d.get(a, 'ablations', name, 'adopted') else 'no'} |")
     d.add("", "Decisions and reasons:", "",
@@ -172,7 +173,8 @@ def features(d: Doc) -> None:
           "which is consistent with hashtags carrying label information. Following the adoption rule as written, the variant was "
           "not adopted, so the final models keep hashtags and part of their SemEval score may come from this leakage.",
           "- Emojis: no poem has an emoji, so an emoji block mostly tells the model that a text is a tweet; it strengthens the "
-          "source shortcut measured in section 7. The gain was below the threshold. Not adopted.", "")
+          f"source shortcut measured in section 7. The gain ({d.num(a, 'ablations', '+emojis', 'delta_macro_f1', fmt='f4')}) was below the "
+          "threshold. Not adopted.", "")
 
 
 def selection(d: Doc) -> None:
@@ -251,13 +253,13 @@ def test_results(d: Doc) -> None:
           f"| poems | macro-F1 {d.num(t, 'models', 'classical', 'by_source', 'poems', 'macro_f1')}, accuracy "
           f"{d.num(t, 'models', 'classical', 'by_source', 'poems', 'accuracy', fmt='pct')} (three classes, capped corpus) | "
           f"{d.get(t, *p, 'poems', 'model')}: accuracy {d.num(t, *p, 'poems', 'accuracy_pct', fmt='raw')}%, F1 "
-          f"{d.num(t, *p, 'poems', 'f1', fmt='raw')}, 3 classes ({d.get(t, *p, 'poems', 'citation')}) |",
+          f"{d.num(t, *p, 'poems', 'f1', fmt='raw')}, {d.num(t, *p, 'poems', 'task', fmt='raw')} ({d.get(t, *p, 'poems', 'citation')}) |",
           f"| etda | macro-F1 {d.num(t, 'models', 'classical', 'by_source', 'etda', 'macro_f1')}, accuracy "
           f"{d.num(t, 'models', 'classical', 'by_source', 'etda', 'accuracy', fmt='pct')} (seven classes, no sympathy) | "
           f"{d.get(t, *p, 'etda', 'model')}: accuracy {d.num(t, *p, 'etda', 'accuracy_pct', fmt='raw')}%, "
-          f"{d.get(t, *p, 'etda', 'task')} ({d.get(t, *p, 'etda', 'citation')}) |",
+          f"{d.num(t, *p, 'etda', 'task', fmt='raw')} ({d.get(t, *p, 'etda', 'citation')}) |",
           f"| semeval | macro-F1 {d.num(t, 'models', 'classical', 'by_source', 'semeval', 'macro_f1')} over five labels, single-label "
-          f"subset | multi-label, 11 emotions: Jaccard {d.num(t, *p, 'semeval', 'jaccard_pct', fmt='raw')}, macro-F1 "
+          f"subset | {d.num(t, *p, 'semeval', 'task', fmt='raw')}: Jaccard {d.num(t, *p, 'semeval', 'jaccard_pct', fmt='raw')}, macro-F1 "
           f"{d.num(t, *p, 'semeval', 'macro_f1_pct', fmt='raw')} ({d.get(t, *p, 'semeval', 'citation')}); not comparable |", "",
           "Confusion matrices: `figures/fig06_confusion_global.png` (all test rows, one panel per final model) and "
           "`figures/fig07_confusion_by_source.png` (selected model, by source).", "",
@@ -462,7 +464,7 @@ def limitations(d: Doc) -> None:
           "- Four labels (anger, fear, surprise, neutral) never occur in poems; any model can exploit the register to rule them out.",
           "- ETDA neutral is a topic class (the Olympics); the corpus cannot evaluate neutral detection outside that topic.",
           "- SemEval hashtags were kept (the removal did not meet the adoption threshold), so SemEval scores may include label leakage.",
-          "- SemEval neutral and surprise have too few test tweets to measure; the SemEval macro-F1 covers 5 labels only.",
+          "- SemEval neutral and surprise have too few test tweets to measure; the SemEval macro-F1 covers five labels only.",
           "- Top anger features are political names and insults; the model will associate these names with anger in new text.",
           "- Long poems are truncated for the transformer; the classical models read whole poems.",
           "- One split with one seed; no confidence intervals. Small differences, such as between the selected SVM and the "
