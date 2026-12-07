@@ -14,6 +14,9 @@ from .results import TIMINGS_FILE, read_json, write_json
 
 BOM = b"\xef\xbb\xbf"
 NOT_MINE = {"CLAUDE.md"}  # present before this phase, not created here
+# Last phase 1 commit: everything changed since then was created or edited in phases 2/3.
+# A fixed commit, not "main", so the check still covers every file after the merge.
+PHASE1_COMMIT = "3bfbea6"
 GENERATED = [config.SPLITS_FILE]
 ENCODING_FILE = config.RESULTS_DIR / "encoding_check.json"
 REPRO_FILE = config.RESULTS_DIR / "determinism.json"
@@ -27,7 +30,7 @@ def _git(*args) -> list:
 
 
 def created_files() -> list:
-    names = set(_git("diff", "--name-only", "main")) | set(_git("ls-files", "--others", "--exclude-standard"))
+    names = set(_git("diff", "--name-only", PHASE1_COMMIT)) | set(_git("ls-files", "--others", "--exclude-standard"))
     paths = [config.ROOT / n for n in sorted(names - NOT_MINE)]
     paths += [p for p in GENERATED if p.exists()]
     paths += sorted(config.RESULTS_DIR.glob("*"))
