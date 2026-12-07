@@ -1,0 +1,844 @@
+{
+  "model": "classical_lr",
+  "selection": "per gold class, one correct and one wrong test row, pandas sample(random_state=42); @handles masked",
+  "contribution": "coefficient of the predicted class x TF-IDF value",
+  "examples": [
+    {
+      "uid": "poems:8382",
+      "source": "poems",
+      "kind": "correct",
+      "gold": "joy",
+      "pred": "joy",
+      "text": "يحوز كلٌّ من الأبرار أجمعهم سعادةً نالها في قدر ما نصبا لكن مريم فاقت مجدهم شرفاً إذ فاقهم حزنها في الإبن إذ صلبا",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "سعاده",
+          "block": "word",
+          "contribution": 0.19722770924498237
+        },
+        {
+          "feature": " فا",
+          "block": "char",
+          "contribution": 0.06992135960645778
+        },
+        {
+          "feature": "سعاده",
+          "block": "char",
+          "contribution": 0.06607691969601623
+        },
+        {
+          "feature": "فا",
+          "block": "char",
+          "contribution": 0.06514825989929919
+        },
+        {
+          "feature": "قدر",
+          "block": "word",
+          "contribution": 0.061807842827555144
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "سعاده",
+          "block": "word",
+          "contribution": 0.19722770924498237
+        },
+        {
+          "feature": "قدر",
+          "block": "word",
+          "contribution": 0.061807842827555144
+        },
+        {
+          "feature": "ما",
+          "block": "word",
+          "contribution": 0.05760699321182939
+        },
+        {
+          "feature": "فاقت",
+          "block": "word",
+          "contribution": 0.04619248445131135
+        },
+        {
+          "feature": "اجمعهم",
+          "block": "word",
+          "contribution": 0.04397077234023789
+        }
+      ]
+    },
+    {
+      "uid": "poems:7725",
+      "source": "poems",
+      "kind": "wrong",
+      "gold": "joy",
+      "pred": "love",
+      "text": "طَرِبْتُ وَلَوْلا الْحِلْمُ أَدْرَكَنِي الْجَهْلُ وَعَاوَدَنِي مَا كَانَ مِنْ شِرّتِي قَبْلُ فَرُحْتُ كَأَنِّي خَامَرَتْنِي سَبِيئَةٌ مِنَ الرَّاحِ مَنْ يَعْلَقْ بِهَا الدَّهْرَ لا يَسْلُو سَلِيلَةُ ك",
+      "text_truncated": true,
+      "top_features_for_pred": [
+        {
+          "feature": "الهوي",
+          "block": "word",
+          "contribution": 0.12096057494189248
+        },
+        {
+          "feature": "القلب",
+          "block": "word",
+          "contribution": 0.04999755221032072
+        },
+        {
+          "feature": "حب",
+          "block": "char",
+          "contribution": 0.04796263882989278
+        },
+        {
+          "feature": "ك ",
+          "block": "char",
+          "contribution": 0.04535275021242052
+        },
+        {
+          "feature": "الحسن",
+          "block": "word",
+          "contribution": 0.04348604358006376
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "الهوي",
+          "block": "word",
+          "contribution": 0.12096057494189248
+        },
+        {
+          "feature": "القلب",
+          "block": "word",
+          "contribution": 0.04999755221032072
+        },
+        {
+          "feature": "الحسن",
+          "block": "word",
+          "contribution": 0.04348604358006376
+        },
+        {
+          "feature": "شوق",
+          "block": "word",
+          "contribution": 0.04021487021768184
+        },
+        {
+          "feature": "الاعين",
+          "block": "word",
+          "contribution": 0.04008266570461859
+        }
+      ]
+    },
+    {
+      "uid": "poems:1781",
+      "source": "poems",
+      "kind": "correct",
+      "gold": "sadness",
+      "pred": "sadness",
+      "text": "ذُخرٌ أَغارَ عَلَيهِ الدَهرُ مُستَلِباً فَلَم يَدَعُ بَعدَهُ غَيرَ الأَسى عِوَضا قَد أَطلَقَ النَفسَ نَحوَ اللَّهِ فَاِنطَلَقَت تَرجو لَها رَحمةٍ مِن عِندِهِ وَرِضى لِذاكَ سَطَرَتُ أَرِّخْ أَنَّ يوسُف",
+      "text_truncated": true,
+      "top_features_for_pred": [
+        {
+          "feature": "بعده",
+          "block": "word",
+          "contribution": 0.12356250330634616
+        },
+        {
+          "feature": "الحياه",
+          "block": "word",
+          "contribution": 0.09017487006246
+        },
+        {
+          "feature": "الاسي",
+          "block": "word",
+          "contribution": 0.08878377044278739
+        },
+        {
+          "feature": "زر",
+          "block": "word",
+          "contribution": 0.07959595630629676
+        },
+        {
+          "feature": "مضي",
+          "block": "word",
+          "contribution": 0.0752843018491442
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "بعده",
+          "block": "word",
+          "contribution": 0.12356250330634616
+        },
+        {
+          "feature": "الحياه",
+          "block": "word",
+          "contribution": 0.09017487006246
+        },
+        {
+          "feature": "الاسي",
+          "block": "word",
+          "contribution": 0.08878377044278739
+        },
+        {
+          "feature": "زر",
+          "block": "word",
+          "contribution": 0.07959595630629676
+        },
+        {
+          "feature": "مضي",
+          "block": "word",
+          "contribution": 0.0752843018491442
+        }
+      ]
+    },
+    {
+      "uid": "etda:2692",
+      "source": "etda",
+      "kind": "wrong",
+      "gold": "sadness",
+      "pred": "anger",
+      "text": ": 3سنوات علي فض  رابعه  ابشع مجزره في تاريخ  مصر الحديث.... لم ترحم  الساجدين ...... ولم تفرق بين  الرجل  و المراه",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "رابعه",
+          "block": "word",
+          "contribution": 0.24998322826467342
+        },
+        {
+          "feature": "مصر",
+          "block": "word",
+          "contribution": 0.189150785897622
+        },
+        {
+          "feature": "المراه",
+          "block": "word",
+          "contribution": 0.1322000398727035
+        },
+        {
+          "feature": "م ",
+          "block": "char",
+          "contribution": 0.06356005493828588
+        },
+        {
+          "feature": "خ ",
+          "block": "char",
+          "contribution": 0.06080532330682538
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "رابعه",
+          "block": "word",
+          "contribution": 0.24998322826467342
+        },
+        {
+          "feature": "مصر",
+          "block": "word",
+          "contribution": 0.189150785897622
+        },
+        {
+          "feature": "المراه",
+          "block": "word",
+          "contribution": 0.1322000398727035
+        },
+        {
+          "feature": "فض",
+          "block": "word",
+          "contribution": 0.04151968881109236
+        },
+        {
+          "feature": "ترحم",
+          "block": "word",
+          "contribution": 0.012748870416473896
+        }
+      ]
+    },
+    {
+      "uid": "poems:6740",
+      "source": "poems",
+      "kind": "correct",
+      "gold": "love",
+      "pred": "love",
+      "text": "الوردُ في خدَّيكِ لاحْ والعطرُ من شفتيكِ فاحْ والعودُ طالَ أنينه والموجُ فوقَ الرّمل ناح قلبي وقلبُك طائرا نِ تعوّدا خَفقَ الجناح دَمعي وثغرُكِ كالنَّدى والياسمينةِ في الصّباح ولقد سمعتُ صفيرَ بُل بلك",
+      "text_truncated": true,
+      "top_features_for_pred": [
+        {
+          "feature": "الهوي",
+          "block": "word",
+          "contribution": 0.14639431937989608
+        },
+        {
+          "feature": "ك ",
+          "block": "char",
+          "contribution": 0.11177738496660813
+        },
+        {
+          "feature": "قلب",
+          "block": "char",
+          "contribution": 0.07379694557732319
+        },
+        {
+          "feature": "جمال",
+          "block": "word",
+          "contribution": 0.06391392091662136
+        },
+        {
+          "feature": "الصباح",
+          "block": "word",
+          "contribution": 0.06299149356893599
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "الهوي",
+          "block": "word",
+          "contribution": 0.14639431937989608
+        },
+        {
+          "feature": "جمال",
+          "block": "word",
+          "contribution": 0.06391392091662136
+        },
+        {
+          "feature": "الصباح",
+          "block": "word",
+          "contribution": 0.06299149356893599
+        },
+        {
+          "feature": "الورد",
+          "block": "word",
+          "contribution": 0.05765058614233779
+        },
+        {
+          "feature": "هواك",
+          "block": "word",
+          "contribution": 0.05641816073811601
+        }
+      ]
+    },
+    {
+      "uid": "poems:6997",
+      "source": "poems",
+      "kind": "wrong",
+      "gold": "love",
+      "pred": "joy",
+      "text": "حوراءُ تحمي حماها أسنةٌ وسيوفُ فقلتُ فرعٌ منيفٌ قالتْ وأصلٌ شريفُ",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "فرع",
+          "block": "word",
+          "contribution": 0.13380215548533891
+        },
+        {
+          "feature": "فقلت",
+          "block": "word",
+          "contribution": 0.11500805564752264
+        },
+        {
+          "feature": "واصل",
+          "block": "word",
+          "contribution": 0.1083557236589526
+        },
+        {
+          "feature": "تحمي",
+          "block": "word",
+          "contribution": 0.08655740004219643
+        },
+        {
+          "feature": "شريف",
+          "block": "word",
+          "contribution": 0.06920549778219083
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "فرع",
+          "block": "word",
+          "contribution": 0.13380215548533891
+        },
+        {
+          "feature": "فقلت",
+          "block": "word",
+          "contribution": 0.11500805564752264
+        },
+        {
+          "feature": "واصل",
+          "block": "word",
+          "contribution": 0.1083557236589526
+        },
+        {
+          "feature": "تحمي",
+          "block": "word",
+          "contribution": 0.08655740004219643
+        },
+        {
+          "feature": "شريف",
+          "block": "word",
+          "contribution": 0.06920549778219083
+        }
+      ]
+    },
+    {
+      "uid": "etda:4727",
+      "source": "etda",
+      "kind": "correct",
+      "gold": "anger",
+      "pred": "anger",
+      "text": "اين كذبنا علئ اهل السنه يا نوره اتقي الله ولا تنصبين الاعداء للشيعه فتخسرين الدنيا والاخره",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "اتقي الله",
+          "block": "word",
+          "contribution": 0.2253066558834253
+        },
+        {
+          "feature": "اتقي",
+          "block": "word",
+          "contribution": 0.15836684448681104
+        },
+        {
+          "feature": "السنه",
+          "block": "word",
+          "contribution": 0.12876243949084923
+        },
+        {
+          "feature": "علئ",
+          "block": "word",
+          "contribution": 0.1155264044946313
+        },
+        {
+          "feature": "اهل السنه",
+          "block": "word",
+          "contribution": 0.11463439865887082
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "اتقي الله",
+          "block": "word",
+          "contribution": 0.2253066558834253
+        },
+        {
+          "feature": "اتقي",
+          "block": "word",
+          "contribution": 0.15836684448681104
+        },
+        {
+          "feature": "السنه",
+          "block": "word",
+          "contribution": 0.12876243949084923
+        },
+        {
+          "feature": "علئ",
+          "block": "word",
+          "contribution": 0.1155264044946313
+        },
+        {
+          "feature": "اهل السنه",
+          "block": "word",
+          "contribution": 0.11463439865887082
+        }
+      ]
+    },
+    {
+      "uid": "semeval:2018-Ar-00853",
+      "source": "semeval",
+      "kind": "wrong",
+      "gold": "anger",
+      "pred": "joy",
+      "text": "@user كيف اعثرعليك في بروكسل دون عنوان ولا تلفون ولا جه مالوف",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "جه",
+          "block": "word",
+          "contribution": 0.33250414053615807
+        },
+        {
+          "feature": "عنوان",
+          "block": "word",
+          "contribution": 0.10984541316283658
+        },
+        {
+          "feature": "بروك",
+          "block": "char",
+          "contribution": 0.10566546058692329
+        },
+        {
+          "feature": "روك",
+          "block": "char",
+          "contribution": 0.09120369959275085
+        },
+        {
+          "feature": "برو",
+          "block": "char",
+          "contribution": 0.06186547175398575
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "جه",
+          "block": "word",
+          "contribution": 0.33250414053615807
+        },
+        {
+          "feature": "عنوان",
+          "block": "word",
+          "contribution": 0.10984541316283658
+        }
+      ]
+    },
+    {
+      "uid": "etda:6475",
+      "source": "etda",
+      "kind": "correct",
+      "gold": "fear",
+      "pred": "fear",
+      "text": "انا خايفه من نفسي..",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "خايفه",
+          "block": "word",
+          "contribution": 2.696351843973907
+        },
+        {
+          "feature": "خايف",
+          "block": "char",
+          "contribution": 0.7760362218616924
+        },
+        {
+          "feature": "خاي",
+          "block": "char",
+          "contribution": 0.7573345104847146
+        },
+        {
+          "feature": " خايف",
+          "block": "char",
+          "contribution": 0.7532912691588273
+        },
+        {
+          "feature": " خاي",
+          "block": "char",
+          "contribution": 0.746645497081665
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "خايفه",
+          "block": "word",
+          "contribution": 2.696351843973907
+        },
+        {
+          "feature": "خايفه نفسي",
+          "block": "word",
+          "contribution": 0.08378882649258657
+        },
+        {
+          "feature": "نفسي",
+          "block": "word",
+          "contribution": 0.027378651542874628
+        }
+      ]
+    },
+    {
+      "uid": "etda:5240",
+      "source": "etda",
+      "kind": "wrong",
+      "gold": "fear",
+      "pred": "love",
+      "text": "عزيزي المريض تنقلك بين المستشفيات بحثا عن العلاج دون ان تخبر الصيدلي عن الادويه التي وصفت لك يهدد سلامتك وقد تنتج تفاعلات دوائيه تنهي حياتك",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "حياتك",
+          "block": "word",
+          "contribution": 0.18541192985739763
+        },
+        {
+          "feature": "ك ",
+          "block": "char",
+          "contribution": 0.14834601813098816
+        },
+        {
+          "feature": "تخبر",
+          "block": "word",
+          "contribution": 0.11430418250325515
+        },
+        {
+          "feature": "تنهي",
+          "block": "word",
+          "contribution": 0.08442674113889329
+        },
+        {
+          "feature": "وقد",
+          "block": "word",
+          "contribution": 0.08246025126320558
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "حياتك",
+          "block": "word",
+          "contribution": 0.18541192985739763
+        },
+        {
+          "feature": "تخبر",
+          "block": "word",
+          "contribution": 0.11430418250325515
+        },
+        {
+          "feature": "تنهي",
+          "block": "word",
+          "contribution": 0.08442674113889329
+        },
+        {
+          "feature": "وقد",
+          "block": "word",
+          "contribution": 0.08246025126320558
+        },
+        {
+          "feature": "بحثا",
+          "block": "word",
+          "contribution": 0.022551472722143768
+        }
+      ]
+    },
+    {
+      "uid": "etda:7246",
+      "source": "etda",
+      "kind": "correct",
+      "gold": "surprise",
+      "pred": "surprise",
+      "text": "احا في واحد دخلي دي ام صدق اني كنت ف الاوليمبياد بجد 😂😂",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "احا",
+          "block": "word",
+          "contribution": 0.9931220043754126
+        },
+        {
+          "feature": "بجد",
+          "block": "word",
+          "contribution": 0.7988402995012795
+        },
+        {
+          "feature": "دي",
+          "block": "word",
+          "contribution": 0.55252109833087
+        },
+        {
+          "feature": "الاوليمبياد",
+          "block": "word",
+          "contribution": 0.151649067776705
+        },
+        {
+          "feature": " احا ",
+          "block": "char",
+          "contribution": 0.14107319236344268
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "احا",
+          "block": "word",
+          "contribution": 0.9931220043754126
+        },
+        {
+          "feature": "بجد",
+          "block": "word",
+          "contribution": 0.7988402995012795
+        },
+        {
+          "feature": "دي",
+          "block": "word",
+          "contribution": 0.55252109833087
+        },
+        {
+          "feature": "الاوليمبياد",
+          "block": "word",
+          "contribution": 0.151649067776705
+        },
+        {
+          "feature": "صدق",
+          "block": "word",
+          "contribution": 0.03750210891024488
+        }
+      ]
+    },
+    {
+      "uid": "etda:3304",
+      "source": "etda",
+      "kind": "wrong",
+      "gold": "surprise",
+      "pred": "love",
+      "text": "عجباً لثبات قلبك",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "قلبك",
+          "block": "word",
+          "contribution": 1.2019795092954344
+        },
+        {
+          "feature": "ك ",
+          "block": "char",
+          "contribution": 0.21091800496598245
+        },
+        {
+          "feature": "قلب",
+          "block": "char",
+          "contribution": 0.20803070766163476
+        },
+        {
+          "feature": "بك ",
+          "block": "char",
+          "contribution": 0.20269901030641496
+        },
+        {
+          "feature": " قلب",
+          "block": "char",
+          "contribution": 0.15944889616100072
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "قلبك",
+          "block": "word",
+          "contribution": 1.2019795092954344
+        }
+      ]
+    },
+    {
+      "uid": "etda:862",
+      "source": "etda",
+      "kind": "correct",
+      "gold": "neutral",
+      "pred": "neutral",
+      "text": "عموما متقلقيش الاوليمبياد الجايه هتبقي متشفره ومش هننفرج عليها بمزاجنا او مش بمزاجنا",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "الاوليمبياد",
+          "block": "word",
+          "contribution": 0.9950881629003001
+        },
+        {
+          "feature": "مش",
+          "block": "word",
+          "contribution": 0.2532219158719754
+        },
+        {
+          "feature": "عليها",
+          "block": "word",
+          "contribution": 0.15389934353756526
+        },
+        {
+          "feature": "هتبقي",
+          "block": "word",
+          "contribution": 0.07352134313768882
+        },
+        {
+          "feature": "مبياد",
+          "block": "char",
+          "contribution": 0.07297440230538745
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "الاوليمبياد",
+          "block": "word",
+          "contribution": 0.9950881629003001
+        },
+        {
+          "feature": "مش",
+          "block": "word",
+          "contribution": 0.2532219158719754
+        },
+        {
+          "feature": "عليها",
+          "block": "word",
+          "contribution": 0.15389934353756526
+        },
+        {
+          "feature": "هتبقي",
+          "block": "word",
+          "contribution": 0.07352134313768882
+        },
+        {
+          "feature": "ومش",
+          "block": "word",
+          "contribution": 0.05924872606724376
+        }
+      ]
+    },
+    {
+      "uid": "etda:5531",
+      "source": "etda",
+      "kind": "wrong",
+      "gold": "neutral",
+      "pred": "anger",
+      "text": ": الجزيره جايبه خبراء لتفسير غياب الرئيس السيسي عن القمه العربيه  لكن مقالتش سبب انسحاب تميم ابن موزه المفاجئ من القمه بدون…",
+      "text_truncated": false,
+      "top_features_for_pred": [
+        {
+          "feature": "السيسي",
+          "block": "word",
+          "contribution": 0.2537220384475661
+        },
+        {
+          "feature": "الجزيره",
+          "block": "word",
+          "contribution": 0.24180727514194894
+        },
+        {
+          "feature": "ابن",
+          "block": "word",
+          "contribution": 0.1551049582564274
+        },
+        {
+          "feature": "بدون",
+          "block": "word",
+          "contribution": 0.08549866773781677
+        },
+        {
+          "feature": "موزه",
+          "block": "word",
+          "contribution": 0.06075197760657103
+        }
+      ],
+      "top_word_features_for_pred": [
+        {
+          "feature": "السيسي",
+          "block": "word",
+          "contribution": 0.2537220384475661
+        },
+        {
+          "feature": "الجزيره",
+          "block": "word",
+          "contribution": 0.24180727514194894
+        },
+        {
+          "feature": "ابن",
+          "block": "word",
+          "contribution": 0.1551049582564274
+        },
+        {
+          "feature": "بدون",
+          "block": "word",
+          "contribution": 0.08549866773781677
+        },
+        {
+          "feature": "موزه",
+          "block": "word",
+          "contribution": 0.06075197760657103
+        }
+      ]
+    }
+  ]
+}

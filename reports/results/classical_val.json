@@ -1,0 +1,457 @@
+{
+  "metric": "validation macro-F1 over the 7 labels; per-source macro-F1 over each source's own labels",
+  "n_train": 10965,
+  "n_validation": 2350,
+  "vocab_sizes": {
+    "word": 65672,
+    "char": 138476,
+    "word+char": 204148
+  },
+  "majority_baseline": {
+    "predicted_label": "sadness",
+    "macro_f1": 0.05370717741139303,
+    "accuracy": 0.23148936170212767,
+    "by_source_macro_f1": {
+      "etda": 0.03528967729760332,
+      "poems": 0.18560218355510064,
+      "semeval": 0.08436724565756823
+    }
+  },
+  "fits": [
+    {
+      "model": "logreg",
+      "params": {
+        "C": 0.5
+      },
+      "features": "word",
+      "macro_f1": 0.6175975760589145,
+      "accuracy": 0.6072340425531915,
+      "by_source_macro_f1": {
+        "etda": 0.6174841219975965,
+        "poems": 0.5700653376296513,
+        "semeval": 0.4811795982555217
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 1
+      },
+      "features": "word",
+      "macro_f1": 0.626978669219028,
+      "accuracy": 0.6165957446808511,
+      "by_source_macro_f1": {
+        "etda": 0.6293749743119387,
+        "poems": 0.571844955435168,
+        "semeval": 0.5115332280629079
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 2
+      },
+      "features": "word",
+      "macro_f1": 0.6288334534942488,
+      "accuracy": 0.6187234042553191,
+      "by_source_macro_f1": {
+        "etda": 0.6382176520564402,
+        "poems": 0.5626416415074736,
+        "semeval": 0.5284821407655057
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 4
+      },
+      "features": "word",
+      "macro_f1": 0.6257436009198406,
+      "accuracy": 0.6165957446808511,
+      "by_source_macro_f1": {
+        "etda": 0.6356160910597995,
+        "poems": 0.561439344017569,
+        "semeval": 0.5330192810938643
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.1
+      },
+      "features": "word",
+      "macro_f1": 0.628252813771747,
+      "accuracy": 0.62,
+      "by_source_macro_f1": {
+        "etda": 0.6264401689243878,
+        "poems": 0.5809824379982892,
+        "semeval": 0.5197565144336502
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.5
+      },
+      "features": "word",
+      "macro_f1": 0.627854119454551,
+      "accuracy": 0.6182978723404255,
+      "by_source_macro_f1": {
+        "etda": 0.6367107738778647,
+        "poems": 0.5673788003956207,
+        "semeval": 0.5402818029241668
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 1
+      },
+      "features": "word",
+      "macro_f1": 0.6186791936289001,
+      "accuracy": 0.6089361702127659,
+      "by_source_macro_f1": {
+        "etda": 0.6314509564323095,
+        "poems": 0.5571019105757834,
+        "semeval": 0.5251925868617643
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 0.1
+      },
+      "features": "word",
+      "macro_f1": 0.5659207323298927,
+      "accuracy": 0.5663829787234043,
+      "by_source_macro_f1": {
+        "etda": 0.5657826933414196,
+        "poems": 0.5160472290828714,
+        "semeval": 0.49198498105144495
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 0.3
+      },
+      "features": "word",
+      "macro_f1": 0.5821287076658568,
+      "accuracy": 0.5829787234042553,
+      "by_source_macro_f1": {
+        "etda": 0.5786487359603347,
+        "poems": 0.5382159742699818,
+        "semeval": 0.5143179930089203
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 1.0
+      },
+      "features": "word",
+      "macro_f1": 0.5996718341798715,
+      "accuracy": 0.6051063829787234,
+      "by_source_macro_f1": {
+        "etda": 0.5950584409848837,
+        "poems": 0.559394594840352,
+        "semeval": 0.5487814743654565
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 0.5
+      },
+      "features": "char",
+      "macro_f1": 0.6450589203202038,
+      "accuracy": 0.6361702127659574,
+      "by_source_macro_f1": {
+        "etda": 0.6313769804741949,
+        "poems": 0.586399118425398,
+        "semeval": 0.6101876112829769
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 1
+      },
+      "features": "char",
+      "macro_f1": 0.6535496446887251,
+      "accuracy": 0.6446808510638298,
+      "by_source_macro_f1": {
+        "etda": 0.6454768164770349,
+        "poems": 0.593550120262758,
+        "semeval": 0.627888809835805
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 2
+      },
+      "features": "char",
+      "macro_f1": 0.6558855471788329,
+      "accuracy": 0.6451063829787234,
+      "by_source_macro_f1": {
+        "etda": 0.6525338089783774,
+        "poems": 0.5804815067972963,
+        "semeval": 0.6476612199760269
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 4
+      },
+      "features": "char",
+      "macro_f1": 0.6581998577201232,
+      "accuracy": 0.6476595744680851,
+      "by_source_macro_f1": {
+        "etda": 0.6611244195999093,
+        "poems": 0.5756570493374279,
+        "semeval": 0.6578257279886048
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.1
+      },
+      "features": "char",
+      "macro_f1": 0.6635513240059251,
+      "accuracy": 0.6553191489361702,
+      "by_source_macro_f1": {
+        "etda": 0.6529478442560466,
+        "poems": 0.6007848758300838,
+        "semeval": 0.6504093950689751
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.5
+      },
+      "features": "char",
+      "macro_f1": 0.6602477636925576,
+      "accuracy": 0.6510638297872341,
+      "by_source_macro_f1": {
+        "etda": 0.6586952229501757,
+        "poems": 0.5844242827057305,
+        "semeval": 0.6610705662829448
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 1
+      },
+      "features": "char",
+      "macro_f1": 0.6502243304217556,
+      "accuracy": 0.6404255319148936,
+      "by_source_macro_f1": {
+        "etda": 0.6507032418219287,
+        "poems": 0.5649558330795005,
+        "semeval": 0.6709821314216919
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 0.1
+      },
+      "features": "char",
+      "macro_f1": 0.619713013968948,
+      "accuracy": 0.6297872340425532,
+      "by_source_macro_f1": {
+        "etda": 0.6019709622206916,
+        "poems": 0.5852636125179278,
+        "semeval": 0.6249932414489376
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 0.3
+      },
+      "features": "char",
+      "macro_f1": 0.6257089521949698,
+      "accuracy": 0.6374468085106383,
+      "by_source_macro_f1": {
+        "etda": 0.6112623997141845,
+        "poems": 0.5875994672568854,
+        "semeval": 0.6287482337058319
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 1.0
+      },
+      "features": "char",
+      "macro_f1": 0.598983788590971,
+      "accuracy": 0.6153191489361702,
+      "by_source_macro_f1": {
+        "etda": 0.6114265796563334,
+        "poems": 0.4813338878222179,
+        "semeval": 0.621540873627057
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 0.5
+      },
+      "features": "word+char",
+      "macro_f1": 0.6505344960040105,
+      "accuracy": 0.6412765957446809,
+      "by_source_macro_f1": {
+        "etda": 0.6451750323870996,
+        "poems": 0.5878221080685928,
+        "semeval": 0.5968455723370374
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 1
+      },
+      "features": "word+char",
+      "macro_f1": 0.6536766040213571,
+      "accuracy": 0.6417021276595745,
+      "by_source_macro_f1": {
+        "etda": 0.6553249646464491,
+        "poems": 0.5777767356714725,
+        "semeval": 0.5997828435009005
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 2
+      },
+      "features": "word+char",
+      "macro_f1": 0.6563213768872342,
+      "accuracy": 0.6446808510638298,
+      "by_source_macro_f1": {
+        "etda": 0.6645414944688909,
+        "poems": 0.5746597464524791,
+        "semeval": 0.6022841920443085
+      }
+    },
+    {
+      "model": "logreg",
+      "params": {
+        "C": 4
+      },
+      "features": "word+char",
+      "macro_f1": 0.655248183690259,
+      "accuracy": 0.6429787234042553,
+      "by_source_macro_f1": {
+        "etda": 0.6686748270467072,
+        "poems": 0.5680179355501807,
+        "semeval": 0.6044592239853838
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.1
+      },
+      "features": "word+char",
+      "macro_f1": 0.6631752709993778,
+      "accuracy": 0.6527659574468085,
+      "by_source_macro_f1": {
+        "etda": 0.6612480367323642,
+        "poems": 0.5922339240773317,
+        "semeval": 0.6115993627478202
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.5
+      },
+      "features": "word+char",
+      "macro_f1": 0.6533953225631352,
+      "accuracy": 0.6425531914893617,
+      "by_source_macro_f1": {
+        "etda": 0.6648001125688194,
+        "poems": 0.5686735031182111,
+        "semeval": 0.6018767394688428
+      }
+    },
+    {
+      "model": "linearsvc",
+      "params": {
+        "C": 1
+      },
+      "features": "word+char",
+      "macro_f1": 0.6398619555173887,
+      "accuracy": 0.6289361702127659,
+      "by_source_macro_f1": {
+        "etda": 0.6509898632471901,
+        "poems": 0.5667153870943307,
+        "semeval": 0.5846598596030192
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 0.1
+      },
+      "features": "word+char",
+      "macro_f1": 0.6163208936275414,
+      "accuracy": 0.6229787234042553,
+      "by_source_macro_f1": {
+        "etda": 0.6077315146474712,
+        "poems": 0.5676156077334106,
+        "semeval": 0.5797592235544916
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 0.3
+      },
+      "features": "word+char",
+      "macro_f1": 0.6301607234531659,
+      "accuracy": 0.6382978723404256,
+      "by_source_macro_f1": {
+        "etda": 0.6228310010042424,
+        "poems": 0.5841267015109878,
+        "semeval": 0.5981500595048865
+      }
+    },
+    {
+      "model": "complementnb",
+      "params": {
+        "alpha": 1.0
+      },
+      "features": "word+char",
+      "macro_f1": 0.6174486796397095,
+      "accuracy": 0.6293617021276596,
+      "by_source_macro_f1": {
+        "etda": 0.6281634226262026,
+        "poems": 0.5181425806393644,
+        "semeval": 0.6109386474652547
+      }
+    }
+  ],
+  "best": {
+    "model": "linearsvc",
+    "params": {
+      "C": 0.1
+    },
+    "features": "char",
+    "macro_f1": 0.6635513240059251,
+    "accuracy": 0.6553191489361702,
+    "by_source_macro_f1": {
+      "etda": 0.6529478442560466,
+      "poems": 0.6007848758300838,
+      "semeval": 0.6504093950689751
+    }
+  },
+  "tie_break": "simpler feature set first: word < char < word+char"
+}

@@ -1,0 +1,169 @@
+{
+  "model": "classical",
+  "poems_reserve": {
+    "rows": 4720,
+    "gold_distribution": {
+      "sadness": 2237,
+      "love": 2101,
+      "joy": 382
+    },
+    "n": 4720,
+    "accuracy": 0.6010593220338983,
+    "macro_f1": 0.5510997092716446,
+    "macro_f1_labels": [
+      "joy",
+      "sadness",
+      "love"
+    ],
+    "excluded_labels_support": {},
+    "per_class": {
+      "joy": {
+        "precision": 0.25411522633744854,
+        "recall": 0.6465968586387435,
+        "f1": 0.36484490398818314,
+        "support": 382
+      },
+      "sadness": {
+        "precision": 0.6973293768545994,
+        "recall": 0.6303084488153777,
+        "f1": 0.6621272599201691,
+        "support": 2237
+      },
+      "love": {
+        "precision": 0.7078584283143371,
+        "recall": 0.5616373155640171,
+        "f1": 0.6263269639065817,
+        "support": 2101
+      }
+    },
+    "gold_labels": [
+      "joy",
+      "sadness",
+      "love"
+    ],
+    "outside_gold_labels_count": 59,
+    "outside_gold_labels_share": 0.0125,
+    "confusion_matrix": [
+      [
+        247,
+        71,
+        58,
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        366,
+        1410,
+        429,
+        26,
+        3,
+        3,
+        0
+      ],
+      [
+        359,
+        541,
+        1180,
+        18,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pred_distribution": {
+      "joy": 972,
+      "sadness": 2022,
+      "love": 1667,
+      "anger": 49,
+      "fear": 7,
+      "surprise": 3,
+      "neutral": 0
+    }
+  },
+  "semeval_mixed": {
+    "rows": 2095,
+    "target_labels_per_tweet": {
+      "2": 1868,
+      "3": 220,
+      "4": 6,
+      "5": 1
+    },
+    "gold_label_occurrences": {
+      "joy": 886,
+      "sadness": 1070,
+      "love": 952,
+      "anger": 936,
+      "fear": 497,
+      "surprise": 84,
+      "neutral": 0
+    },
+    "hit_count": 1768,
+    "hit_rate": 0.8439140811455847,
+    "random_weighted_hit_rate": 0.3676218882108484,
+    "random_weighted_definition": "expected hit rate of a guess drawn from the train+validation label frequencies (the final model's training data)",
+    "train_label_frequencies": {
+      "joy": 0.1989485542621104,
+      "sadness": 0.23131806233571162,
+      "love": 0.17025910627112278,
+      "anger": 0.14179496808111153,
+      "fear": 0.09245212166729253,
+      "surprise": 0.06706721742395794,
+      "neutral": 0.09815996995869321
+    },
+    "pred_distribution": {
+      "joy": 540,
+      "sadness": 365,
+      "love": 231,
+      "anger": 609,
+      "fear": 264,
+      "surprise": 86,
+      "neutral": 0
+    },
+    "hit_rate_by_pred": {
+      "joy": 0.9388888888888889,
+      "sadness": 0.8383561643835616,
+      "love": 0.8181818181818182,
+      "anger": 0.8390804597701149,
+      "fear": 0.8939393939393939,
+      "surprise": 0.22093023255813954
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "model": "classical_lr",
+  "config": {
+    "model": "logreg",
+    "params": {
+      "C": 2
+    },
+    "features": "word+char",
+    "variants": [],
+    "emojis": false,
+    "trained_on": "train+validation",
+    "n_train": 13315
+  },
+  "examples": {
+    "egyptian_tweet": {
+      "text": "انا مبسوط اوي النهارده الحمد لله، اخيرا خلصت الامتحانات 😂",
+      "text_norm": "انا مبسوط اوي النهارده الحمد لله اخيرا خلصت الامتحانات",
+      "pred": "joy",
+      "probabilities": {
+        "joy": 0.9841733200829113,
+        "sadness": 0.005576604915428957,
+        "love": 0.0012887576913894916,
+        "anger": 0.0018844734025953882,
+        "fear": 0.004583925847743773,
+        "surprise": 0.0017097726860335503,
+        "neutral": 0.0007831453738976345
+      },
+      "top_words": [
+        {
+          "feature": "مبسوط",
+          "block": "word",
+          "contribution": 0.516033408974888
+        },
+        {
+          "feature": "اخيرا",
+          "block": "word",
+          "contribution": 0.4524523387844364
+        },
+        {
+          "feature": "اوي",
+          "block": "word",
+          "contribution": 0.3795455751539616
+        },
+        {
+          "feature": "الحمد",
+          "block": "word",
+          "contribution": 0.31297384925703375
+        },
+        {
+          "feature": "خلصت",
+          "block": "word",
+          "contribution": 0.20809616738884001
+        }
+      ]
+    },
+    "msa_sentence": {
+      "text": "شعرت بحزن عميق عندما سمعت خبر وفاة صديقي القديم.",
+      "text_norm": "شعرت بحزن عميق عندما سمعت خبر وفاه صديقي القديم",
+      "pred": "sadness",
+      "probabilities": {
+        "joy": 0.10026942087333156,
+        "sadness": 0.5364623042629196,
+        "love": 0.1426379647672798,
+        "anger": 0.08956147339213244,
+        "fear": 0.031700041046536724,
+        "surprise": 0.08415833653500668,
+        "neutral": 0.015210459122793228
+      },
+      "top_words": [
+        {
+          "feature": "وفاه",
+          "block": "word",
+          "contribution": 0.20595231115918364
+        },
+        {
+          "feature": "عميق",
+          "block": "word",
+          "contribution": 0.07312440101206227
+        },
+        {
+          "feature": "عندما",
+          "block": "word",
+          "contribution": 0.06118268357525527
+        },
+        {
+          "feature": "بحزن",
+          "block": "word",
+          "contribution": 0.041247664417407126
+        },
+        {
+          "feature": "القديم",
+          "block": "word",
+          "contribution": 0.00262167792193696
+        }
+      ]
+    },
+    "classical_verse": {
+      "text": "وما حب الديار شغفن قلبي ولكن حب من سكن الديارا",
+      "text_norm": "وما حب الديار شغفن قلبي ولكن حب من سكن الديارا",
+      "pred": "love",
+      "probabilities": {
+        "joy": 0.05801485847725076,
+        "sadness": 0.11901165501286333,
+        "love": 0.7842026648335088,
+        "anger": 0.008862913643524978,
+        "fear": 0.01333085089160126,
+        "surprise": 0.014800605299615691,
+        "neutral": 0.001776451841635062
+      },
+      "top_words": [
+        {
+          "feature": "حب",
+          "block": "word",
+          "contribution": 1.4493406884069566
+        },
+        {
+          "feature": "الديارا",
+          "block": "word",
+          "contribution": 0.11197217590884025
+        },
+        {
+          "feature": "قلبي",
+          "block": "word",
+          "contribution": 0.08103611083266939
+        }
+      ]
+    }
+  }
+}

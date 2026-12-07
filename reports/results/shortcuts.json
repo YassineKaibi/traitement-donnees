@@ -1,0 +1,164 @@
+{
+  "config": {
+    "model": "logreg",
+    "params": {
+      "C": 4
+    },
+    "features": "char",
+    "variants": [],
+    "emojis": false
+  },
+  "note": "register/source/in-domain tests: trained on train, scored on validation",
+  "register_classifier": {
+    "macro_f1": 0.979136436875866,
+    "accuracy": 0.9825531914893617,
+    "labels": [
+      "classical_poetry",
+      "tweet"
+    ],
+    "confusion_matrix": [
+      [
+        679,
+        26
+      ],
+      [
+        15,
+        1630
+      ]
+    ]
+  },
+  "source_classifier": {
+    "macro_f1": 0.8631674381973676,
+    "accuracy": 0.9012765957446809,
+    "labels": [
+      "etda",
+      "poems",
+      "semeval"
+    ],
+    "confusion_matrix": [
+      [
+        1203,
+        11,
+        113
+      ],
+      [
+        23,
+        680,
+        2
+      ],
+      [
+        80,
+        3,
+        235
+      ]
+    ]
+  },
+  "leave_one_source_out": {
+    "labels": [
+      "joy",
+      "sadness",
+      "love"
+    ],
+    "loso": "train on the other two sources (all splits), test on every row of the held-out source",
+    "in_domain": "train on the train split (6585 rows, all sources), test on the validation rows of the source",
+    "by_source": {
+      "poems": {
+        "train_rows": 4704,
+        "test_rows": 4704,
+        "test_label_counts": {
+          "sadness": 1812,
+          "joy": 1558,
+          "love": 1334
+        },
+        "loso_macro_f1": 0.3339003504640295,
+        "in_domain_rows": 705,
+        "in_domain_macro_f1": 0.571944468103228,
+        "gap": 0.23804411763919847
+      },
+      "etda": {
+        "train_rows": 5713,
+        "test_rows": 3695,
+        "test_label_counts": {
+          "joy": 1268,
+          "sadness": 1245,
+          "love": 1182
+        },
+        "loso_macro_f1": 0.5877356711650891,
+        "in_domain_rows": 554,
+        "in_domain_macro_f1": 0.7359493301341264,
+        "gap": 0.14821365896903738
+      },
+      "semeval": {
+        "train_rows": 8399,
+        "test_rows": 1009,
+        "test_label_counts": {
+          "sadness": 567,
+          "joy": 290,
+          "love": 152
+        },
+        "loso_macro_f1": 0.6028378211141068,
+        "in_domain_rows": 152,
+        "in_domain_macro_f1": 0.6153577901667928,
+        "gap": 0.012519969052686042
+      }
+    }
+  },
+  "olympics_neutral_rate": {
+    "model": "classical (final), test predictions",
+    "subset": "ETDA test tweets whose gold label is not neutral",
+    "olympics": {
+      "rows": 189,
+      "predicted_neutral": 169,
+      "neutral_rate": 0.8941798941798942
+    },
+    "non_olympics": {
+      "rows": 911,
+      "predicted_neutral": 0,
+      "neutral_rate": 0.0
+    },
+    "rate_ratio": null,
+    "etda_olympics_share_by_label": {
+      "anger": 0.09762900976290098,
+      "fear": 0.02226027397260274,
+      "joy": 0.30914826498422715,
+      "love": 0.0,
+      "neutral": 0.9847984137475215,
+      "sadness": 0.24819277108433735,
+      "surprise": 0.28957528957528955
+    },
+    "etda_olympics_rows": 2657
+  },
+  "olympics_ablation": {
+    "models": "selected features + LogisticRegression trained on the train split, with (normal) and without (removed) ETDA Olympics tweets; scored on test rows that are not ETDA Olympics tweets",
+    "train_rows_normal": 10965,
+    "train_rows_removed": 9110,
+    "olympics_train_rows_removed": 1855,
+    "neutral_train_rows_normal": 1076,
+    "neutral_train_rows_removed": 30,
+    "test_rows": 1938,
+    "olympics_test_rows_excluded": 412,
+    "neutral_test_rows_left": 8,
+    "neutral_test_rows_left_by_source": {
+      "semeval": 4,
+      "etda": 4
+    },
+    "normal": {
+      "macro_f1": 0.5713753001270782,
+      "accuracy": 0.6692466460268318,
+      "neutral_recall": 0.0,
+      "neutral_f1": 0.0,
+      "etda_macro_f1": 0.5778488303089606,
+      "etda_neutral_recall": 0.0
+    },
+    "removed": {
+      "macro_f1": 0.572820655587451,
+      "accuracy": 0.6676986584107327,
+      "neutral_recall": 0.0,
+      "neutral_f1": 0.0,
+      "etda_macro_f1": 0.5742371056916786,
+      "etda_neutral_recall": 0.0
+    },
+    "neutral_recall_drop": 0.0,
+    "macro_f1_drop": -0.0014453554603728325
+  }
+}

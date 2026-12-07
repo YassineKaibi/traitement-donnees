@@ -1,0 +1,133 @@
+{
+  "seed": 42,
+  "stratify": "label|source",
+  "rows": {
+    "train": 10965,
+    "validation": 2350,
+    "test": 2350
+  },
+  "rows_total": 15665,
+  "by_split_label_source": {
+    "train": {
+      "anger": {
+        "etda": 1004,
+        "semeval": 551
+      },
+      "fear": {
+        "etda": 818,
+        "semeval": 196
+      },
+      "joy": {
+        "etda": 888,
+        "poems": 1091,
+        "semeval": 203
+      },
+      "love": {
+        "etda": 827,
+        "poems": 934,
+        "semeval": 106
+      },
+      "neutral": {
+        "etda": 1059,
+        "semeval": 17
+      },
+      "sadness": {
+        "etda": 871,
+        "poems": 1268,
+        "semeval": 397
+      },
+      "surprise": {
+        "etda": 725,
+        "semeval": 10
+      }
+    },
+    "validation": {
+      "anger": {
+        "etda": 215,
+        "semeval": 118
+      },
+      "fear": {
+        "etda": 175,
+        "semeval": 42
+      },
+      "joy": {
+        "etda": 190,
+        "poems": 233,
+        "semeval": 44
+      },
+      "love": {
+        "etda": 177,
+        "poems": 200,
+        "semeval": 23
+      },
+      "neutral": {
+        "etda": 227,
+        "semeval": 4
+      },
+      "sadness": {
+        "etda": 187,
+        "poems": 272,
+        "semeval": 85
+      },
+      "surprise": {
+        "etda": 156,
+        "semeval": 2
+      }
+    },
+    "test": {
+      "anger": {
+        "etda": 215,
+        "semeval": 118
+      },
+      "fear": {
+        "etda": 175,
+        "semeval": 42
+      },
+      "joy": {
+        "etda": 190,
+        "poems": 234,
+        "semeval": 43
+      },
+      "love": {
+        "etda": 178,
+        "poems": 200,
+        "semeval": 23
+      },
+      "neutral": {
+        "etda": 227,
+        "semeval": 4
+      },
+      "sadness": {
+        "etda": 187,
+        "poems": 272,
+        "semeval": 85
+      },
+      "surprise": {
+        "etda": 155,
+        "semeval": 2
+      }
+    }
+  },
+  "by_split_source": {
+    "train": {
+      "etda": 6192,
+      "poems": 3293,
+      "semeval": 1480
+    },
+    "validation": {
+      "etda": 1327,
+      "poems": 705,
+      "semeval": 318
+    },
+    "test": {
+      "etda": 1327,
+      "poems": 706,
+      "semeval": 317
+    }
+  },
+  "test_uid_sha256": "91c384486eb5668004b566b81db6bf25ee4f874268e3c0461e40247c74c59274",
+  "side_sets": {
+    "poems_reserve_rows": 4720,
+    "semeval_mixed_rows": 2095
+  }
+}

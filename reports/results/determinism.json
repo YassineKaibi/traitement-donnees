@@ -1,0 +1,29 @@
+{
+  "files_compared": [
+    "ablations_val.json",
+    "axis3.json",
+    "classical_val.json",
+    "demo_smoke.json",
+    "explained_examples.json",
+    "shortcuts.json",
+    "side_sets.json",
+    "split.json",
+    "test_metrics.json",
+    "test_predictions_classical.csv",
+    "test_predictions_classical_lr.csv",
+    "test_predictions_majority.csv",
+    "token_lengths.json",
+    "top_features.json"
+  ],
+  "identical": true,
+  "differing": [],
+  "excluded": [
+    "determinism.json",
+    "encoding_check.json",
+    "timings.json"
+  ],
+  "run_all_total_seconds": [
+    475.65690945299866,
+    469.6322818269982
+  ]
+}
