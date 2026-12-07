@@ -1,0 +1,336 @@
+{
+  "caveat": "shares reflect how each dataset was built and sampled (poem cap, dropped classes), not how often emotions are expressed in each variety",
+  "variety_of_source": {
+    "poems": "classical_msa",
+    "etda": "egyptian",
+    "semeval": "mixed_dialects"
+  },
+  "distribution_by_register": {
+    "classical_poetry": {
+      "rows": 4704,
+      "counts": {
+        "joy": 1558,
+        "sadness": 1812,
+        "love": 1334,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "neutral": 0
+      },
+      "shares": {
+        "joy": 0.3312074829931973,
+        "sadness": 0.3852040816326531,
+        "love": 0.2835884353741497,
+        "anger": 0.0,
+        "fear": 0.0,
+        "surprise": 0.0,
+        "neutral": 0.0
+      }
+    },
+    "tweet": {
+      "rows": 10961,
+      "counts": {
+        "joy": 1558,
+        "sadness": 1812,
+        "love": 1334,
+        "anger": 2221,
+        "fear": 1448,
+        "surprise": 1050,
+        "neutral": 1538
+      },
+      "shares": {
+        "joy": 0.14214031566462915,
+        "sadness": 0.16531338381534533,
+        "love": 0.12170422406714716,
+        "anger": 0.2026274974911048,
+        "fear": 0.1321047349694371,
+        "surprise": 0.09579417936319679,
+        "neutral": 0.14031566462913966
+      }
+    }
+  },
+  "distribution_by_variety": {
+    "classical_msa": {
+      "rows": 4704,
+      "counts": {
+        "joy": 1558,
+        "sadness": 1812,
+        "love": 1334,
+        "anger": 0,
+        "fear": 0,
+        "surprise": 0,
+        "neutral": 0
+      },
+      "shares": {
+        "joy": 0.3312074829931973,
+        "sadness": 0.3852040816326531,
+        "love": 0.2835884353741497,
+        "anger": 0.0,
+        "fear": 0.0,
+        "surprise": 0.0,
+        "neutral": 0.0
+      }
+    },
+    "egyptian": {
+      "rows": 8846,
+      "counts": {
+        "joy": 1268,
+        "sadness": 1245,
+        "love": 1182,
+        "anger": 1434,
+        "fear": 1168,
+        "surprise": 1036,
+        "neutral": 1513
+      },
+      "shares": {
+        "joy": 0.1433416233325797,
+        "sadness": 0.140741578114402,
+        "love": 0.13361971512548043,
+        "anger": 0.16210716708116663,
+        "fear": 0.1320370789057201,
+        "surprise": 0.11711508026226543,
+        "neutral": 0.1710377571783857
+      }
+    },
+    "mixed_dialects": {
+      "rows": 2115,
+      "counts": {
+        "joy": 290,
+        "sadness": 567,
+        "love": 152,
+        "anger": 787,
+        "fear": 280,
+        "surprise": 14,
+        "neutral": 25
+      },
+      "shares": {
+        "joy": 0.13711583924349882,
+        "sadness": 0.2680851063829787,
+        "love": 0.07186761229314421,
+        "anger": 0.37210401891252953,
+        "fear": 0.13238770685579196,
+        "surprise": 0.006619385342789598,
+        "neutral": 0.01182033096926714
+      }
+    }
+  },
+  "test_performance": {
+    "majority": {
+      "by_variety": {
+        "egyptian": {
+          "source": "etda",
+          "macro_f1": 0.03528967729760332,
+          "accuracy": 0.14091936699321778,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear",
+            "surprise",
+            "neutral"
+          ],
+          "n": 1327
+        },
+        "classical_msa": {
+          "source": "poems",
+          "macro_f1": 0.18541240627130198,
+          "accuracy": 0.38526912181303113,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love"
+          ],
+          "n": 706
+        },
+        "mixed_dialects": {
+          "source": "semeval",
+          "macro_f1": 0.0845771144278607,
+          "accuracy": 0.26813880126182965,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear"
+          ],
+          "n": 317
+        }
+      },
+      "by_register": {
+        "classical_poetry": {
+          "macro_f1": 0.18541240627130198,
+          "accuracy": 0.38526912181303113,
+          "n": 706
+        },
+        "tweet": {
+          "macro_f1": 0.04056069191768565,
+          "accuracy": 0.1654501216545012,
+          "n": 1644
+        }
+      },
+      "shared_label_f1_by_variety": {
+        "egyptian": {
+          "joy": 0.0,
+          "sadness": 0.24702774108322326,
+          "love": 0.0
+        },
+        "classical_msa": {
+          "joy": 0.0,
+          "sadness": 0.556237218813906,
+          "love": 0.0
+        },
+        "mixed_dialects": {
+          "joy": 0.0,
+          "sadness": 0.4228855721393035,
+          "love": 0.0
+        }
+      }
+    },
+    "classical": {
+      "by_variety": {
+        "egyptian": {
+          "source": "etda",
+          "macro_f1": 0.6239225033347414,
+          "accuracy": 0.6503391107761869,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear",
+            "surprise",
+            "neutral"
+          ],
+          "n": 1327
+        },
+        "classical_msa": {
+          "source": "poems",
+          "macro_f1": 0.6509581845898366,
+          "accuracy": 0.6501416430594901,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love"
+          ],
+          "n": 706
+        },
+        "mixed_dialects": {
+          "source": "semeval",
+          "macro_f1": 0.6625408716721533,
+          "accuracy": 0.6845425867507886,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear"
+          ],
+          "n": 317
+        }
+      },
+      "by_register": {
+        "classical_poetry": {
+          "macro_f1": 0.6509581845898366,
+          "accuracy": 0.6501416430594901,
+          "n": 706
+        },
+        "tweet": {
+          "macro_f1": 0.6326932609296344,
+          "accuracy": 0.656934306569343,
+          "n": 1644
+        }
+      },
+      "shared_label_f1_by_variety": {
+        "egyptian": {
+          "joy": 0.4206896551724138,
+          "sadness": 0.48727272727272725,
+          "love": 0.7473118279569892
+        },
+        "classical_msa": {
+          "joy": 0.6554621848739496,
+          "sadness": 0.6755218216318786,
+          "love": 0.6218905472636815
+        },
+        "mixed_dialects": {
+          "joy": 0.5882352941176471,
+          "sadness": 0.7284768211920529,
+          "love": 0.46153846153846156
+        }
+      }
+    },
+    "classical_lr": {
+      "by_variety": {
+        "egyptian": {
+          "source": "etda",
+          "macro_f1": 0.6537432190156188,
+          "accuracy": 0.6699321778447627,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear",
+            "surprise",
+            "neutral"
+          ],
+          "n": 1327
+        },
+        "classical_msa": {
+          "source": "poems",
+          "macro_f1": 0.6311871515573382,
+          "accuracy": 0.6331444759206799,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love"
+          ],
+          "n": 706
+        },
+        "mixed_dialects": {
+          "source": "semeval",
+          "macro_f1": 0.6785205351682146,
+          "accuracy": 0.6908517350157729,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear"
+          ],
+          "n": 317
+        }
+      },
+      "by_register": {
+        "classical_poetry": {
+          "macro_f1": 0.6311871515573382,
+          "accuracy": 0.6331444759206799,
+          "n": 706
+        },
+        "tweet": {
+          "macro_f1": 0.657619419778416,
+          "accuracy": 0.6739659367396593,
+          "n": 1644
+        }
+      },
+      "shared_label_f1_by_variety": {
+        "egyptian": {
+          "joy": 0.4720496894409938,
+          "sadness": 0.5337620578778135,
+          "love": 0.7726027397260274
+        },
+        "classical_msa": {
+          "joy": 0.6342494714587738,
+          "sadness": 0.6578449905482041,
+          "love": 0.6014669926650367
+        },
+        "mixed_dialects": {
+          "joy": 0.5909090909090909,
+          "sadness": 0.7160493827160493,
+          "love": 0.5283018867924528
+        }
+      }
+    }
+  },
+  "performance_source": "copied from test_metrics.json (by_source / by_register), not recomputed"
+}

@@ -1,0 +1,21 @@
+{
+  "model_name": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "counted": "tokens including [CLS] and [SEP], no truncation",
+  "max_length": 256,
+  "by_register": {
+    "classical_poetry": {
+      "rows": 4704,
+      "max": 5122,
+      "median": 129.0,
+      "share_over_256": 0.3090986394557823,
+      "share_over_512": 0.15518707482993196
+    },
+    "tweet": {
+      "rows": 10961,
+      "max": 50,
+      "median": 20.0,
+      "share_over_256": 0.0,
+      "share_over_512": 0.0
+    }
+  }
+}

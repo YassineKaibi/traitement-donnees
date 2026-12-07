@@ -1,0 +1,50 @@
+{
+  "classical_grid_fit_seconds": {
+    "logreg|{'C': 0.5}|word": 7.867167631004122,
+    "logreg|{'C': 1}|word": 12.259033834998263,
+    "logreg|{'C': 2}|word": 14.109125688992208,
+    "logreg|{'C': 4}|word": 20.057781847994193,
+    "linearsvc|{'C': 0.1}|word": 0.6064567569992505,
+    "linearsvc|{'C': 0.5}|word": 1.0618467629974475,
+    "linearsvc|{'C': 1}|word": 1.6417181419965345,
+    "complementnb|{'alpha': 0.1}|word": 0.08860042499145493,
+    "complementnb|{'alpha': 0.3}|word": 0.07626794099633116,
+    "complementnb|{'alpha': 1.0}|word": 0.07820243899186607,
+    "logreg|{'C': 0.5}|char": 37.654316982007,
+    "logreg|{'C': 1}|char": 39.20224716600205,
+    "logreg|{'C': 2}|char": 48.02217413199833,
+    "logreg|{'C': 4}|char": 75.13496842399763,
+    "linearsvc|{'C': 0.1}|char": 4.279284166012076,
+    "linearsvc|{'C': 0.5}|char": 6.39924926799722,
+    "linearsvc|{'C': 1}|char": 7.873422403004952,
+    "complementnb|{'alpha': 0.1}|char": 0.33554490898677614,
+    "complementnb|{'alpha': 0.3}|char": 0.33775665098801255,
+    "complementnb|{'alpha': 1.0}|char": 0.3400756590126548,
+    "logreg|{'C': 0.5}|word+char": 57.9009994299995,
+    "logreg|{'C': 1}|word+char": 68.46397940399766,
+    "logreg|{'C': 2}|word+char": 86.81512692500837,
+    "logreg|{'C': 4}|word+char": 66.45862397000019,
+    "linearsvc|{'C': 0.1}|word+char": 4.024306049992447,
+    "linearsvc|{'C': 0.5}|word+char": 8.126700642998912,
+    "linearsvc|{'C': 1}|word+char": 11.01018633300555,
+    "complementnb|{'alpha': 0.1}|word+char": 0.38722522801253945,
+    "complementnb|{'alpha': 0.3}|word+char": 0.42076199800067116,
+    "complementnb|{'alpha': 1.0}|word+char": 0.37154592700244393
+  },
+  "train_classical_seconds": 303.29572116299823,
+  "run_all": {
+    "steps_seconds": {
+      "M1 split": 1.5431712139979936,
+      "M3 classical": 303.3408239440032,
+      "M7 transformer": 2.071088664000854,
+      "M4 evaluate": 26.721687180004665,
+      "M5 shortcuts": 111.28528172201186,
+      "M6 explain": 14.884534669996356,
+      "M8 axis3": 1.5260011170030339,
+      "token lengths": 5.17658562399447,
+      "M9 demo smoke test": 3.0825323749886593
+    },
+    "total_seconds": 469.6322818269982,
+    "gpu": false
+  }
+}

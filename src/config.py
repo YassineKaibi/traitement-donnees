@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
@@ -67,4 +67,46 @@ SOURCES = {
             "SemEval2018-Task1-all-data/Arabic/E-c/2018-E-c-Ar-test-gold.txt",
         ],
     },
+}
+
+# Phase 2/3: modeling and evaluation.
+SPLITS_FILE = PROCESSED_DIR / "splits.csv"
+RESULTS_DIR = REPORTS_DIR / "results"
+MODELS_DIR = ROOT / "models"
+NOTEBOOKS_DIR = ROOT / "notebooks"
+CLASSICAL_MODEL = MODELS_DIR / "classical.joblib"
+CLASSICAL_LR_MODEL = MODELS_DIR / "classical_lr.joblib"
+PHASE23_REPORT = REPORTS_DIR / "phase23_report.md"
+
+# Train share, then the remainder is split 50/50 into validation and test.
+TRAIN_SHARE = 0.70
+SPLITS = ["train", "validation", "test"]
+
+# Labels shared by all three sources.
+SHARED_LABELS = ["joy", "sadness", "love"]
+# Too few test rows in these cells to measure an F1 (rule: per-source macro-F1).
+PER_SOURCE_EXCLUDED_LABELS = {"semeval": ["neutral", "surprise"]}
+# A text variant is adopted only if it raises validation macro-F1 by at least this much.
+MIN_ABLATION_GAIN = 0.005
+
+TRANSFORMER = {
+    "model_name": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "max_length": 256,
+    "learning_rate": 2e-5,
+    "batch_size": 16,
+    "epochs": 3,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+}
+TRANSFORMER_PREDICTIONS = RESULTS_DIR / "test_predictions_camelbert.csv"
+TRANSFORMER_REPORT = RESULTS_DIR / "transformer.json"
+
+# Published results on the original datasets; tasks and splits differ from ours.
+PUBLISHED_REFERENCES = {
+    "poems": {"citation": "Shahriar et al. 2023", "model": "AraBERT", "task": "3 classes (joy, sadness, love)",
+              "accuracy_pct": 76.5, "f1": 0.77},
+    "etda": {"citation": "Al-Khatib & El-Beltagy 2017", "model": "Complement Naive Bayes",
+             "task": "8 classes including sympathy", "accuracy_pct": 68.12},
+    "semeval": {"citation": "Mohammad et al. 2018", "model": "best system, E-c Arabic",
+                "task": "multi-label, 11 emotions", "jaccard_pct": 48.9, "macro_f1_pct": 46.1},
 }

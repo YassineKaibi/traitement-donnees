@@ -1,0 +1,149 @@
+{
+  "base": {
+    "config": {
+      "model": "linearsvc",
+      "params": {
+        "C": 0.1
+      },
+      "features": "char",
+      "variants": [],
+      "emojis": false
+    },
+    "macro_f1": 0.6635513240059251
+  },
+  "min_gain": 0.005,
+  "ablations": {
+    "stem": {
+      "config": {
+        "model": "linearsvc",
+        "params": {
+          "C": 0.1
+        },
+        "features": "char",
+        "variants": [
+          "stem"
+        ],
+        "emojis": false
+      },
+      "macro_f1": 0.6635513240059251,
+      "accuracy": 0.6553191489361702,
+      "by_source_macro_f1": {
+        "etda": 0.6529478442560466,
+        "poems": 0.6007848758300838,
+        "semeval": 0.6504093950689751
+      },
+      "delta_macro_f1": 0.0,
+      "adopted": false
+    },
+    "no_hashtags": {
+      "config": {
+        "model": "linearsvc",
+        "params": {
+          "C": 0.1
+        },
+        "features": "char",
+        "variants": [
+          "no_hashtags"
+        ],
+        "emojis": false
+      },
+      "macro_f1": 0.6579121407143529,
+      "accuracy": 0.6485106382978724,
+      "by_source_macro_f1": {
+        "etda": 0.6526917195636782,
+        "poems": 0.5959759463153151,
+        "semeval": 0.6069365059225903
+      },
+      "delta_macro_f1": -0.005639183291572203,
+      "adopted": false
+    },
+    "+emojis": {
+      "config": {
+        "model": "linearsvc",
+        "params": {
+          "C": 0.1
+        },
+        "features": "char",
+        "variants": [],
+        "emojis": true
+      },
+      "macro_f1": 0.6681428265827335,
+      "accuracy": 0.6621276595744681,
+      "by_source_macro_f1": {
+        "etda": 0.668567090361047,
+        "poems": 0.6028442457013886,
+        "semeval": 0.6617779268622681
+      },
+      "delta_macro_f1": 0.004591502576808404,
+      "adopted": false
+    }
+  },
+  "adopted": [],
+  "combined_adopted": null,
+  "final_config": {
+    "model": "linearsvc",
+    "params": {
+      "C": 0.1
+    },
+    "features": "char",
+    "variants": [],
+    "emojis": false
+  },
+  "interpretable_lr_config": {
+    "model": "logreg",
+    "params": {
+      "C": 2
+    },
+    "features": "word+char",
+    "variants": [],
+    "emojis": false
+  },
+  "interpretable_lr_selection": {
+    "validation_macro_f1": 0.6563213768872342,
+    "params": {
+      "C": 2
+    },
+    "features": "word+char",
+    "features_differ_from_selection": true
+  },
+  "shortcut_lr_config": {
+    "model": "logreg",
+    "params": {
+      "C": 4
+    },
+    "features": "char",
+    "variants": [],
+    "emojis": false
+  },
+  "shortcut_lr_selection": {
+    "validation_macro_f1": 0.6581998577201232,
+    "params": {
+      "C": 4
+    }
+  },
+  "stem_vocab": {
+    "unique_tokens_before": 128493,
+    "unique_tokens_after": 16139,
+    "word_tfidf_vocab_before": 65672,
+    "word_tfidf_vocab_after": 55745
+  },
+  "hashtags": {
+    "train_rows_with_hashtag_by_source": {
+      "etda": 0,
+      "poems": 0,
+      "semeval": 424
+    },
+    "train_rows_by_source": {
+      "etda": 6192,
+      "poems": 3293,
+      "semeval": 1480
+    }
+  },
+  "emojis": {
+    "train_rows_with_emoji_by_source": {
+      "etda": 1191,
+      "poems": 0,
+      "semeval": 552
+    }
+  }
+}
