@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from . import config  # noqa: E402
 from .features import add_text_columns  # noqa: E402
 from .metrics import by_group, evaluate  # noqa: E402,F401  (evaluate is the shared metrics function)
+from .shortcuts import is_olympics, olympics_neutral_rates  # noqa: E402
 from .results import read_csv, read_json, write_csv, write_json  # noqa: E402
 from .splits import load_corpus, uid_hash  # noqa: E402
 from .train_classical import predict_bundle  # noqa: E402
@@ -170,6 +171,10 @@ def run() -> dict:
         "per_source_excluded_labels": config.PER_SOURCE_EXCLUDED_LABELS,
         "test_set_usage": usage,
         "published_references": config.PUBLISHED_REFERENCES,
+        # Same diagnostic as shortcuts.json (olympics_neutral_rate), for every model with test predictions.
+        "olympics_neutral_rate_by_model": {
+            name: olympics_neutral_rates(test.assign(pred=pred, olympics=is_olympics(test)))
+            for name, pred in preds.items() if name != "majority"},
     })
     write_json(config.RESULTS_DIR / "side_sets.json", side_sets(trainval))
     return metrics

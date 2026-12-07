@@ -29,6 +29,17 @@ def is_olympics(df: pd.DataFrame) -> pd.Series:
     return df["source"].eq("etda") & df["text_norm"].str.contains(OLYMPICS, regex=True)
 
 
+def olympics_neutral_rates(preds: pd.DataFrame) -> dict:
+    """Neutral-prediction rate on emotional ETDA tweets, Olympics vs not. Needs source, label, pred, olympics."""
+    etda_emotional = preds[preds["source"].eq("etda") & preds["label"].ne("neutral")]
+    rates = {}
+    for name, group in (("olympics", etda_emotional[etda_emotional["olympics"]]),
+                        ("non_olympics", etda_emotional[~etda_emotional["olympics"]])):
+        n_neutral = int(group["pred"].eq("neutral").sum())
+        rates[name] = {"rows": len(group), "predicted_neutral": n_neutral, "neutral_rate": n_neutral / len(group)}
+    return rates
+
+
 def run() -> dict:
     cfg = read_json(config.RESULTS_DIR / "ablations_val.json")["shortcut_lr_config"]
     df = load_corpus()
@@ -81,12 +92,7 @@ def run() -> dict:
 
     preds_test = read_csv(config.RESULTS_DIR / "test_predictions_classical.csv").merge(
         test[["uid", "olympics"]], on="uid")
-    etda_emotional = preds_test[preds_test["source"].eq("etda") & preds_test["label"].ne("neutral")]
-    rates = {}
-    for name, group in (("olympics", etda_emotional[etda_emotional["olympics"]]),
-                        ("non_olympics", etda_emotional[~etda_emotional["olympics"]])):
-        n_neutral = int(group["pred"].eq("neutral").sum())
-        rates[name] = {"rows": len(group), "predicted_neutral": n_neutral, "neutral_rate": n_neutral / len(group)}
+    rates = olympics_neutral_rates(preds_test)
     etda_all = df[df["source"].eq("etda")]
     out["olympics_neutral_rate"] = {
         "model": "classical (final), test predictions",
