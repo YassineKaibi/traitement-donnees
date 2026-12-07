@@ -4,7 +4,7 @@ Arabic emotion detection, Traitement de Donnees, Sujet 4 (CRISP-DM). Generated b
 
 ## 1. Summary
 
-On the held-out test set (2350 texts), the selected classical model, a linear SVM on character n-grams chosen on validation, reaches macro-F1 0.649 and accuracy 65.5%, against 0.054 for the majority-class baseline. The interpretable logistic regression on word and character n-grams scores 0.663 on test; it ranked lower on validation, so it was not selected, and the selection was not revisited after seeing test results. The CAMeLBERT-Mix transformer could not be trained here (no GPU); its notebook is ready and its row reads "pending Colab run". Per source, the selected model scores 0.651 on poems, 0.624 on ETDA and 0.663 on SemEval (each over that source's own labels). Shortcut tests show that part of this performance comes from the register and the topic rather than the emotion: a classifier separates poems from tweets with macro-F1 0.979, a model trained only on tweets scores 0.334 on poems over the three shared labels (versus 0.572 when poems are in the training data), and on ETDA the model predicts "neutral" for 169 of 189 emotional tweets about the Olympics but for 0 of 911 other emotional tweets. On the SemEval tweets with two or more emotions set aside in phase 1, the predicted label is one of the tweet's emotions in 84.4% of cases, against 36.8% for a frequency-weighted random guess.
+On the held-out test set (2350 texts), the selected classical model, a linear SVM on character n-grams chosen on validation, reaches macro-F1 0.649 and accuracy 65.5%, against 0.054 for the majority-class baseline. The interpretable logistic regression on word and character n-grams scores 0.663 on test; it ranked lower on validation, so it was not selected, and the selection was not revisited after seeing test results. The fine-tuned CAMeLBERT-Mix reaches macro-F1 0.735. Per source, the selected model scores 0.651 on poems, 0.624 on ETDA and 0.663 on SemEval (each over that source's own labels). Shortcut tests show that part of this performance comes from the register and the topic rather than the emotion: a classifier separates poems from tweets with macro-F1 0.979, a model trained only on tweets scores 0.334 on poems over the three shared labels (versus 0.572 when poems are in the training data), and on ETDA the model predicts "neutral" for 169 of 189 emotional tweets about the Olympics but for 0 of 911 other emotional tweets. On the SemEval tweets with two or more emotions set aside in phase 1, the predicted label is one of the tweet's emotions in 84.4% of cases, against 36.8% for a frequency-weighted random guess.
 
 ## 2. Data split
 
@@ -77,26 +77,26 @@ Majority-class baseline on validation (predicts `sadness`): macro-F1 0.054.
 
 ## 5. Test results
 
-Each final model predicted the test set once (`src/evaluate.py`); the shared function `evaluate()` computes every metric. Test-set use: majority: test predicted once by src.evaluate; classical, classical_lr: final models refit on train+validation, test predicted only by src.evaluate; shortcut diagnostics (src.shortcuts): reuse classical test predictions; Olympics ablation trains two diagnostic models on train and scores them on non-Olympics test rows.
+Each final model predicted the test set once (`src/evaluate.py`); the shared function `evaluate()` computes every metric. Test-set use: majority: test predicted once by src.evaluate; classical, classical_lr: final models refit on train+validation, test predicted only by src.evaluate; shortcut diagnostics (src.shortcuts): reuse classical test predictions; Olympics ablation trains two diagnostic models on train and scores them on non-Olympics test rows; camelbert: test predicted once by src.train_transformer at the kept epoch.
 
 | model | description | test macro-F1 | test accuracy |
 |---|---|---|---|
 | Majority class | always predicts 'sadness' (most frequent in train+validation) | 0.054 | 23.1% |
 | Final classical (selected) | linearsvc(C=0.1) on char, trained on train+validation | 0.649 | 65.5% |
 | Interpretable LR | logreg(C=2) on word+char, trained on train+validation | 0.663 | 66.2% |
-| CAMeLBERT-Mix | CAMeL-Lab/bert-base-arabic-camelbert-mix | pending Colab run | pending Colab run |
+| CAMeLBERT-Mix | CAMeL-Lab/bert-base-arabic-camelbert-mix fine-tuned on train, epoch 3 kept by validation macro-F1 | 0.735 | 74.2% |
 
 Per-class test F1 (support in the last column):
 
-| label | Final classical (selected) | Interpretable LR | support |
-|---|---|---|---|
-| joy | 0.569 | 0.571 | 467 |
-| sadness | 0.630 | 0.629 | 544 |
-| love | 0.668 | 0.672 | 401 |
-| anger | 0.684 | 0.705 | 333 |
-| fear | 0.896 | 0.916 | 217 |
-| surprise | 0.391 | 0.435 | 157 |
-| neutral | 0.704 | 0.710 | 231 |
+| label | Final classical (selected) | Interpretable LR | CAMeLBERT-Mix | support |
+|---|---|---|---|---|
+| joy | 0.569 | 0.571 | 0.712 | 467 |
+| sadness | 0.630 | 0.629 | 0.734 | 544 |
+| love | 0.668 | 0.672 | 0.755 | 401 |
+| anger | 0.684 | 0.705 | 0.765 | 333 |
+| fear | 0.896 | 0.916 | 0.895 | 217 |
+| surprise | 0.391 | 0.435 | 0.527 | 157 |
+| neutral | 0.704 | 0.710 | 0.755 | 231 |
 
 Precision and recall of the selected model:
 
@@ -117,12 +117,15 @@ Per source. Macro-F1 is computed only over the labels present in the source's go
 | poems | 706 | Majority class | 0.185 | 38.5% | 0.0% |
 | poems | 706 | Final classical (selected) | 0.651 | 65.0% | 1.0% |
 | poems | 706 | Interpretable LR | 0.631 | 63.3% | 0.1% |
+| poems | 706 | CAMeLBERT-Mix | 0.755 | 75.6% | 0.0% |
 | etda | 1327 | Majority class | 0.035 | 14.1% | 0.0% |
 | etda | 1327 | Final classical (selected) | 0.624 | 65.0% | 0.0% |
 | etda | 1327 | Interpretable LR | 0.654 | 67.0% | 0.0% |
+| etda | 1327 | CAMeLBERT-Mix | 0.725 | 73.2% | 0.0% |
 | semeval | 317 | Majority class | 0.085 | 26.8% | 0.0% |
 | semeval | 317 | Final classical (selected) | 0.663 | 68.5% | 0.0% |
 | semeval | 317 | Interpretable LR | 0.679 | 69.1% | 0.0% |
+| semeval | 317 | CAMeLBERT-Mix | 0.747 | 75.1% | 0.0% |
 
 Published results on the original datasets, for orientation only: the tasks, label sets and splits differ from ours, so these are not like-for-like comparisons.
 
@@ -144,7 +147,13 @@ Main confusions of the selected model (fig07): on ETDA, joy, sadness and surpris
 
 Input `text_norm`, head truncation at 256 tokens. Measured with the model's tokenizer (tokens including [CLS] and [SEP]): tweets have at most 50 tokens, so none is truncated; 30.9% of poems exceed 256 tokens and 15.5% exceed 512, so the model sees only the beginning of long poems.
 
-Status: **pending Colab run**. No CUDA GPU on this machine, so the model was not trained (the plan forbids CPU training). `notebooks/transformer_colab.ipynb` runs it on Colab; dropping `test_predictions_camelbert.csv` and `transformer.json` into `reports/results/` and running `python -m src.evaluate` adds it to every table, figure and this report.
+Fine-tuned on the train split on Tesla T4; kept epoch 3 (validation macro-F1 0.736); training time 7.2 min.
+
+| epoch | train loss | val macro-F1 | val accuracy |
+|---|---|---|---|
+| 1 | 1.075 | 0.725 | 72.9% |
+| 2 | 0.563 | 0.734 | 73.7% |
+| 3 | 0.332 | 0.736 | 74.3% |
 
 ## 6. Side sets (selected classical model)
 
@@ -253,6 +262,7 @@ Test macro-F1 by variety (copied from the per-source results of section 5, same 
 |---|---|---|---|---|---|
 | Final classical (selected) | 0.624 | 0.651 | 0.663 | 0.651 | 0.633 |
 | Interpretable LR | 0.654 | 0.631 | 0.679 | 0.631 | 0.658 |
+| CAMeLBERT-Mix | 0.725 | 0.755 | 0.747 | 0.755 | 0.724 |
 
 Per-class test F1 on the three shared labels, by variety:
 
@@ -264,6 +274,9 @@ Per-class test F1 on the three shared labels, by variety:
 | Interpretable LR | egyptian | 0.472 | 0.534 | 0.773 |
 | Interpretable LR | classical_msa | 0.634 | 0.658 | 0.601 |
 | Interpretable LR | mixed_dialects | 0.591 | 0.716 | 0.528 |
+| CAMeLBERT-Mix | egyptian | 0.620 | 0.670 | 0.799 |
+| CAMeLBERT-Mix | classical_msa | 0.781 | 0.757 | 0.727 |
+| CAMeLBERT-Mix | mixed_dialects | 0.700 | 0.798 | 0.667 |
 
 ![fig10](figures/fig10_emotions_by_variety.png)
 
@@ -293,7 +306,6 @@ The macro-F1 by variety are over different label sets (three labels for classica
 
 ## 12. Not done / deviations from the plan
 
-- **M7 transformer not trained.** `torch.cuda.is_available()` is False on this machine (no NVIDIA GPU), and the plan forbids CPU training. `notebooks/transformer_colab.ipynb` is ready (ASCII JSON, `nbformat.validate` passes); it needs the `phase23` branch to be pushed first. To check the code path, `python -m src.train_transformer --smoke DIR` was run on CPU with 64 train, 32 validation and 32 test rows for one epoch, writing only to a scratch directory; those outputs are not results and are not used anywhere. The notebook pins pandas and scikit-learn to the local versions and stops if Colab's test split hash differs from the local one.
 - **Fit times** are not in `classical_val.json` but in `results/timings.json`, so that the result files are byte-identical across runs (wall-clock times never are).
 - **Interpretable LR features:** word+char instead of the selected char set, because char-only has no word block for section 8 and the demo. C was chosen on validation among the LogisticRegression word+char fits.
 - **Olympics ablation baseline:** the "normal" model is the diagnostic configuration trained on the train split (same data minus nothing), not the final model refit on train + validation, so that the two models differ only by the Olympics tweets.
@@ -338,7 +350,7 @@ Last `run_all` runtime (CPU, no transformer): 7.8 min (M1 split 2 s, M3 classica
 
 Reproducibility: `run_all` was run twice (7.9 min and 7.8 min); the 14 result files (JSON and CSV in `results/`, excluding determinism.json, encoding_check.json, timings.json) were byte-identical.
 
-Encoding check (`python -m src.checks encoding`): 37 created or generated files checked (.py/.md/.csv/.txt start with the UTF-8 BOM, .ipynb is pure ASCII and validates, result .json files have no BOM and parse); all pass.
+Encoding check (`python -m src.checks encoding`): 21 created or generated files checked (.py/.md/.csv/.txt start with the UTF-8 BOM, .ipynb is pure ASCII and validates, result .json files have no BOM and parse); all pass.
 
 ## Appendix A. Numbers manifest
 
@@ -351,6 +363,7 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 65.5% | test_metrics.json | `/models/classical/accuracy` |
 | 0.054 | test_metrics.json | `/models/majority/macro_f1` |
 | 0.663 | test_metrics.json | `/models/classical_lr/macro_f1` |
+| 0.735 | test_metrics.json | `/models/camelbert/macro_f1` |
 | 0.651 | test_metrics.json | `/models/classical/by_source/poems/macro_f1` |
 | 0.624 | test_metrics.json | `/models/classical/by_source/etda/macro_f1` |
 | 0.663 | test_metrics.json | `/models/classical/by_source/semeval/macro_f1` |
@@ -469,26 +482,34 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 0.658 | ablations_val.json | `/shortcut_lr_selection/validation_macro_f1` |
 | 23.1% | test_metrics.json | `/models/majority/accuracy` |
 | 66.2% | test_metrics.json | `/models/classical_lr/accuracy` |
+| 74.2% | test_metrics.json | `/models/camelbert/accuracy` |
 | 0.569 | test_metrics.json | `/models/classical/per_class/joy/f1` |
 | 0.571 | test_metrics.json | `/models/classical_lr/per_class/joy/f1` |
+| 0.712 | test_metrics.json | `/models/camelbert/per_class/joy/f1` |
 | 467 | test_metrics.json | `/models/classical/per_class/joy/support` |
 | 0.630 | test_metrics.json | `/models/classical/per_class/sadness/f1` |
 | 0.629 | test_metrics.json | `/models/classical_lr/per_class/sadness/f1` |
+| 0.734 | test_metrics.json | `/models/camelbert/per_class/sadness/f1` |
 | 544 | test_metrics.json | `/models/classical/per_class/sadness/support` |
 | 0.668 | test_metrics.json | `/models/classical/per_class/love/f1` |
 | 0.672 | test_metrics.json | `/models/classical_lr/per_class/love/f1` |
+| 0.755 | test_metrics.json | `/models/camelbert/per_class/love/f1` |
 | 401 | test_metrics.json | `/models/classical/per_class/love/support` |
 | 0.684 | test_metrics.json | `/models/classical/per_class/anger/f1` |
 | 0.705 | test_metrics.json | `/models/classical_lr/per_class/anger/f1` |
+| 0.765 | test_metrics.json | `/models/camelbert/per_class/anger/f1` |
 | 333 | test_metrics.json | `/models/classical/per_class/anger/support` |
 | 0.896 | test_metrics.json | `/models/classical/per_class/fear/f1` |
 | 0.916 | test_metrics.json | `/models/classical_lr/per_class/fear/f1` |
+| 0.895 | test_metrics.json | `/models/camelbert/per_class/fear/f1` |
 | 217 | test_metrics.json | `/models/classical/per_class/fear/support` |
 | 0.391 | test_metrics.json | `/models/classical/per_class/surprise/f1` |
 | 0.435 | test_metrics.json | `/models/classical_lr/per_class/surprise/f1` |
+| 0.527 | test_metrics.json | `/models/camelbert/per_class/surprise/f1` |
 | 157 | test_metrics.json | `/models/classical/per_class/surprise/support` |
 | 0.704 | test_metrics.json | `/models/classical/per_class/neutral/f1` |
 | 0.710 | test_metrics.json | `/models/classical_lr/per_class/neutral/f1` |
+| 0.755 | test_metrics.json | `/models/camelbert/per_class/neutral/f1` |
 | 231 | test_metrics.json | `/models/classical/per_class/neutral/support` |
 | 0.630 | test_metrics.json | `/models/classical/per_class/joy/precision` |
 | 0.518 | test_metrics.json | `/models/classical/per_class/joy/recall` |
@@ -517,6 +538,10 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 0.631 | test_metrics.json | `/models/classical_lr/by_source/poems/macro_f1` |
 | 63.3% | test_metrics.json | `/models/classical_lr/by_source/poems/accuracy` |
 | 0.1% | test_metrics.json | `/models/classical_lr/by_source/poems/outside_gold_labels_share` |
+| 706 | test_metrics.json | `/models/camelbert/by_source/poems/n` |
+| 0.755 | test_metrics.json | `/models/camelbert/by_source/poems/macro_f1` |
+| 75.6% | test_metrics.json | `/models/camelbert/by_source/poems/accuracy` |
+| 0.0% | test_metrics.json | `/models/camelbert/by_source/poems/outside_gold_labels_share` |
 | 1327 | test_metrics.json | `/models/majority/by_source/etda/n` |
 | 0.035 | test_metrics.json | `/models/majority/by_source/etda/macro_f1` |
 | 14.1% | test_metrics.json | `/models/majority/by_source/etda/accuracy` |
@@ -528,6 +553,10 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 0.654 | test_metrics.json | `/models/classical_lr/by_source/etda/macro_f1` |
 | 67.0% | test_metrics.json | `/models/classical_lr/by_source/etda/accuracy` |
 | 0.0% | test_metrics.json | `/models/classical_lr/by_source/etda/outside_gold_labels_share` |
+| 1327 | test_metrics.json | `/models/camelbert/by_source/etda/n` |
+| 0.725 | test_metrics.json | `/models/camelbert/by_source/etda/macro_f1` |
+| 73.2% | test_metrics.json | `/models/camelbert/by_source/etda/accuracy` |
+| 0.0% | test_metrics.json | `/models/camelbert/by_source/etda/outside_gold_labels_share` |
 | 317 | test_metrics.json | `/models/majority/by_source/semeval/n` |
 | 0.085 | test_metrics.json | `/models/majority/by_source/semeval/macro_f1` |
 | 26.8% | test_metrics.json | `/models/majority/by_source/semeval/accuracy` |
@@ -539,6 +568,10 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 0.679 | test_metrics.json | `/models/classical_lr/by_source/semeval/macro_f1` |
 | 69.1% | test_metrics.json | `/models/classical_lr/by_source/semeval/accuracy` |
 | 0.0% | test_metrics.json | `/models/classical_lr/by_source/semeval/outside_gold_labels_share` |
+| 317 | test_metrics.json | `/models/camelbert/by_source/semeval/n` |
+| 0.747 | test_metrics.json | `/models/camelbert/by_source/semeval/macro_f1` |
+| 75.1% | test_metrics.json | `/models/camelbert/by_source/semeval/accuracy` |
+| 0.0% | test_metrics.json | `/models/camelbert/by_source/semeval/outside_gold_labels_share` |
 | 76.5 | test_metrics.json | `/published_references/poems/accuracy_pct` |
 | 0.77 | test_metrics.json | `/published_references/poems/f1` |
 | 3 classes (joy, sadness, love) | test_metrics.json | `/published_references/poems/task` |
@@ -551,6 +584,21 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 50 | token_lengths.json | `/by_register/tweet/max` |
 | 30.9% | token_lengths.json | `/by_register/classical_poetry/share_over_256` |
 | 15.5% | token_lengths.json | `/by_register/classical_poetry/share_over_512` |
+| 3 | transformer.json | `/kept_epoch` |
+| 0.736 | transformer.json | `/kept_validation_macro_f1` |
+| 7.2 min | transformer.json | `/train_seconds` |
+| 1 | transformer.json | `/validation_curve/0/epoch` |
+| 1.075 | transformer.json | `/validation_curve/0/train_loss` |
+| 0.725 | transformer.json | `/validation_curve/0/macro_f1` |
+| 72.9% | transformer.json | `/validation_curve/0/accuracy` |
+| 2 | transformer.json | `/validation_curve/1/epoch` |
+| 0.563 | transformer.json | `/validation_curve/1/train_loss` |
+| 0.734 | transformer.json | `/validation_curve/1/macro_f1` |
+| 73.7% | transformer.json | `/validation_curve/1/accuracy` |
+| 3 | transformer.json | `/validation_curve/2/epoch` |
+| 0.332 | transformer.json | `/validation_curve/2/train_loss` |
+| 0.736 | transformer.json | `/validation_curve/2/macro_f1` |
+| 74.3% | transformer.json | `/validation_curve/2/accuracy` |
 | 4720 | side_sets.json | `/poems_reserve/rows` |
 | 2237 | side_sets.json | `/poems_reserve/gold_distribution/sadness` |
 | 2101 | side_sets.json | `/poems_reserve/gold_distribution/love` |
@@ -765,6 +813,11 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 0.679 | axis3.json | `/test_performance/classical_lr/by_variety/mixed_dialects/macro_f1` |
 | 0.631 | axis3.json | `/test_performance/classical_lr/by_register/classical_poetry/macro_f1` |
 | 0.658 | axis3.json | `/test_performance/classical_lr/by_register/tweet/macro_f1` |
+| 0.725 | axis3.json | `/test_performance/camelbert/by_variety/egyptian/macro_f1` |
+| 0.755 | axis3.json | `/test_performance/camelbert/by_variety/classical_msa/macro_f1` |
+| 0.747 | axis3.json | `/test_performance/camelbert/by_variety/mixed_dialects/macro_f1` |
+| 0.755 | axis3.json | `/test_performance/camelbert/by_register/classical_poetry/macro_f1` |
+| 0.724 | axis3.json | `/test_performance/camelbert/by_register/tweet/macro_f1` |
 | 0.421 | axis3.json | `/test_performance/classical/shared_label_f1_by_variety/egyptian/joy` |
 | 0.487 | axis3.json | `/test_performance/classical/shared_label_f1_by_variety/egyptian/sadness` |
 | 0.747 | axis3.json | `/test_performance/classical/shared_label_f1_by_variety/egyptian/love` |
@@ -783,6 +836,15 @@ Every number in sections 1 to 10 (and Appendix B) as written, with the JSON file
 | 0.591 | axis3.json | `/test_performance/classical_lr/shared_label_f1_by_variety/mixed_dialects/joy` |
 | 0.716 | axis3.json | `/test_performance/classical_lr/shared_label_f1_by_variety/mixed_dialects/sadness` |
 | 0.528 | axis3.json | `/test_performance/classical_lr/shared_label_f1_by_variety/mixed_dialects/love` |
+| 0.620 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/egyptian/joy` |
+| 0.670 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/egyptian/sadness` |
+| 0.799 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/egyptian/love` |
+| 0.781 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/classical_msa/joy` |
+| 0.757 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/classical_msa/sadness` |
+| 0.727 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/classical_msa/love` |
+| 0.700 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/mixed_dialects/joy` |
+| 0.798 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/mixed_dialects/sadness` |
+| 0.667 | axis3.json | `/test_performance/camelbert/shared_label_f1_by_variety/mixed_dialects/love` |
 | 0.516 | demo_smoke.json | `/examples/egyptian_tweet/top_words/0/contribution` |
 | 0.452 | demo_smoke.json | `/examples/egyptian_tweet/top_words/1/contribution` |
 | 0.380 | demo_smoke.json | `/examples/egyptian_tweet/top_words/2/contribution` |

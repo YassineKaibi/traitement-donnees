@@ -330,6 +330,78 @@
           "love": 0.5283018867924528
         }
       }
+    },
+    "camelbert": {
+      "by_variety": {
+        "egyptian": {
+          "source": "etda",
+          "macro_f1": 0.7248595178525319,
+          "accuracy": 0.7324792765636775,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear",
+            "surprise",
+            "neutral"
+          ],
+          "n": 1327
+        },
+        "classical_msa": {
+          "source": "poems",
+          "macro_f1": 0.7551359448960578,
+          "accuracy": 0.7563739376770539,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love"
+          ],
+          "n": 706
+        },
+        "mixed_dialects": {
+          "source": "semeval",
+          "macro_f1": 0.746697529559323,
+          "accuracy": 0.750788643533123,
+          "macro_f1_labels": [
+            "joy",
+            "sadness",
+            "love",
+            "anger",
+            "fear"
+          ],
+          "n": 317
+        }
+      },
+      "by_register": {
+        "classical_poetry": {
+          "macro_f1": 0.7551359448960578,
+          "accuracy": 0.7563739376770539,
+          "n": 706
+        },
+        "tweet": {
+          "macro_f1": 0.7242017898350153,
+          "accuracy": 0.7360097323600974,
+          "n": 1644
+        }
+      },
+      "shared_label_f1_by_variety": {
+        "egyptian": {
+          "joy": 0.6202898550724638,
+          "sadness": 0.6703296703296703,
+          "love": 0.7989130434782609
+        },
+        "classical_msa": {
+          "joy": 0.7811158798283262,
+          "sadness": 0.7574626865671642,
+          "love": 0.7268292682926829
+        },
+        "mixed_dialects": {
+          "joy": 0.7,
+          "sadness": 0.7976190476190477,
+          "love": 0.6666666666666666
+        }
+      }
     }
   },
   "performance_source": "copied from test_metrics.json (by_source / by_register), not recomputed"
