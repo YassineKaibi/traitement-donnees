@@ -9,11 +9,13 @@
     "side_sets.json",
     "split.json",
     "test_metrics.json",
+    "test_predictions_camelbert.csv",
     "test_predictions_classical.csv",
     "test_predictions_classical_lr.csv",
     "test_predictions_majority.csv",
     "token_lengths.json",
-    "top_features.json"
+    "top_features.json",
+    "transformer.json"
   ],
   "identical": true,
   "differing": [],
@@ -23,7 +25,7 @@
     "timings.json"
   ],
   "run_all_total_seconds": [
-    475.65690945299866,
-    469.6322818269982
+    505.945671398993,
+    469.9868849140039
   ]
 }

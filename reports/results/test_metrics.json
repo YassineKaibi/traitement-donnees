@@ -3064,5 +3064,43 @@
       "jaccard_pct": 48.9,
       "macro_f1_pct": 46.1
     }
+  },
+  "olympics_neutral_rate_by_model": {
+    "classical": {
+      "olympics": {
+        "rows": 189,
+        "predicted_neutral": 169,
+        "neutral_rate": 0.8941798941798942
+      },
+      "non_olympics": {
+        "rows": 911,
+        "predicted_neutral": 0,
+        "neutral_rate": 0.0
+      }
+    },
+    "classical_lr": {
+      "olympics": {
+        "rows": 189,
+        "predicted_neutral": 136,
+        "neutral_rate": 0.7195767195767195
+      },
+      "non_olympics": {
+        "rows": 911,
+        "predicted_neutral": 0,
+        "neutral_rate": 0.0
+      }
+    },
+    "camelbert": {
+      "olympics": {
+        "rows": 189,
+        "predicted_neutral": 79,
+        "neutral_rate": 0.41798941798941797
+      },
+      "non_olympics": {
+        "rows": 911,
+        "predicted_neutral": 0,
+        "neutral_rate": 0.0
+      }
+    }
   }
 }

@@ -1,12 +1,23 @@
 {
-  "files_checked": 21,
+  "files_checked": 39,
   "all_ok": true,
   "failures": [],
   "files": [
     {
+      "file": "app.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
       "file": "data/processed/splits.csv",
       "rule": "starts with UTF-8 BOM",
       "ok": true
+    },
+    {
+      "file": "notebooks/transformer_colab.ipynb",
+      "rule": "ASCII only and nbformat.validate passes",
+      "ok": true,
+      "bytes_over_127": 0
     },
     {
       "file": "reports/phase23_report.md",
@@ -106,6 +117,86 @@
     {
       "file": "reports/results/transformer.json",
       "rule": "UTF-8 without BOM, parses as JSON",
+      "ok": true
+    },
+    {
+      "file": "requirements-transformer.txt",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "requirements.txt",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/axis3.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/checks.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/config.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/evaluate.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/explain.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/features.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/metrics.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/report.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/results.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/run_all.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/shortcuts.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/splits.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/train_classical.py",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
+    {
+      "file": "src/train_transformer.py",
+      "rule": "starts with UTF-8 BOM",
       "ok": true
     }
   ]
