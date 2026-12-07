@@ -84,6 +84,11 @@ def _models(d: Doc) -> list:
     return [m for m in ("majority", "classical", "classical_lr", "camelbert") if m in d.get("test_metrics.json", "models")]
 
 
+def _best_on_test(d: Doc) -> str:
+    models = d.get("test_metrics.json", "models")
+    return max(models, key=lambda m: models[m]["macro_f1"])
+
+
 def summary(d: Doc) -> None:
     t, s, sh = "test_metrics.json", "side_sets.json", "shortcuts.json"
     cam = "camelbert" in d.get(t, "models")
@@ -95,22 +100,35 @@ def summary(d: Doc) -> None:
           f"The interpretable logistic regression on word and character n-grams scores "
           f"{d.num(t, 'models', 'classical_lr', 'macro_f1')} on test; it ranked lower on validation, so it was not selected, "
           "and the selection was not revisited after seeing test results. "
-          + (f"The fine-tuned CAMeLBERT-Mix reaches macro-F1 {d.num(t, 'models', 'camelbert', 'macro_f1')}. " if cam else
+          + (f"The fine-tuned CAMeLBERT-Mix transformer (trained on Colab, epoch kept on validation) "
+             f"{'is the best model on test, with' if _best_on_test(d) == 'camelbert' else 'reaches'} macro-F1 "
+             f"{d.num(t, 'models', 'camelbert', 'macro_f1')} and accuracy {d.num(t, 'models', 'camelbert', 'accuracy', fmt='pct')}, "
+             f"and {d.num(t, 'models', 'camelbert', 'by_source', 'poems', 'macro_f1')} on poems, "
+             f"{d.num(t, 'models', 'camelbert', 'by_source', 'etda', 'macro_f1')} on ETDA and "
+             f"{d.num(t, 'models', 'camelbert', 'by_source', 'semeval', 'macro_f1')} on SemEval. " if cam else
              "The CAMeLBERT-Mix transformer could not be trained here (no GPU); its notebook is ready and its row reads "
              "\"pending Colab run\". ")
-          + f"Per source, the selected model scores {d.num(t, 'models', 'classical', 'by_source', 'poems', 'macro_f1')} on poems, "
+          + f"Per source, the selected classical model scores {d.num(t, 'models', 'classical', 'by_source', 'poems', 'macro_f1')} on poems, "
           f"{d.num(t, 'models', 'classical', 'by_source', 'etda', 'macro_f1')} on ETDA and "
           f"{d.num(t, 'models', 'classical', 'by_source', 'semeval', 'macro_f1')} on SemEval (each over that source's own labels). "
           f"Shortcut tests show that part of this performance comes from the register and the topic rather than the emotion: "
           f"a classifier separates poems from tweets with macro-F1 {d.num(sh, 'register_classifier', 'macro_f1')}, "
           f"a model trained only on tweets scores {d.num(sh, 'leave_one_source_out', 'by_source', 'poems', 'loso_macro_f1')} "
           f"on poems over the three shared labels (versus {d.num(sh, 'leave_one_source_out', 'by_source', 'poems', 'in_domain_macro_f1')} "
-          "when poems are in the training data), and on ETDA the model predicts \"neutral\" for "
+          "when poems are in the training data), and on ETDA the selected classical model predicts \"neutral\" for "
           f"{d.num(sh, 'olympics_neutral_rate', 'olympics', 'predicted_neutral', fmt='int')} of "
           f"{d.num(sh, 'olympics_neutral_rate', 'olympics', 'rows', fmt='int')} emotional tweets about the Olympics but for "
           f"{d.num(sh, 'olympics_neutral_rate', 'non_olympics', 'predicted_neutral', fmt='int')} of "
           f"{d.num(sh, 'olympics_neutral_rate', 'non_olympics', 'rows', fmt='int')} other emotional tweets. "
-          f"On the SemEval tweets with two or more emotions set aside in phase 1, the predicted label is one of the tweet's emotions in "
+          + (f"CAMeLBERT-Mix shows the same topic shortcut"
+             + (" to a lesser degree" if cam and d.get(t, 'olympics_neutral_rate_by_model', 'camelbert', 'olympics', 'neutral_rate')
+                < d.get(sh, 'olympics_neutral_rate', 'olympics', 'neutral_rate') else "")
+             + f" (neutral for "
+             f"{d.num(t, 'olympics_neutral_rate_by_model', 'camelbert', 'olympics', 'predicted_neutral', fmt='int')} of the "
+             f"{d.num(t, 'olympics_neutral_rate_by_model', 'camelbert', 'olympics', 'rows', fmt='int')} Olympics tweets and "
+             f"{d.num(t, 'olympics_neutral_rate_by_model', 'camelbert', 'non_olympics', 'predicted_neutral', fmt='int')} of the "
+             f"{d.num(t, 'olympics_neutral_rate_by_model', 'camelbert', 'non_olympics', 'rows', fmt='int')} others). " if cam else "")
+          + f"On the SemEval tweets with two or more emotions set aside in phase 1, the selected classical model's predicted label is one of the tweet's emotions in "
           f"{d.num(s, 'semeval_mixed', 'hit_rate', fmt='pct')} of cases, against "
           f"{d.num(s, 'semeval_mixed', 'random_weighted_hit_rate', fmt='pct')} for a frequency-weighted random guess.", "")
 
@@ -249,17 +267,15 @@ def test_results(d: Doc) -> None:
     p = ("published_references",)
     d.add("", "Published results on the original datasets, for orientation only: the tasks, label sets and splits differ from ours, "
               "so these are not like-for-like comparisons.", "",
-          "| source | our selected model (test) | published |", "|---|---|---|",
-          f"| poems | macro-F1 {d.num(t, 'models', 'classical', 'by_source', 'poems', 'macro_f1')}, accuracy "
-          f"{d.num(t, 'models', 'classical', 'by_source', 'poems', 'accuracy', fmt='pct')} (three classes, capped corpus) | "
+          "| source | ours (test) | published |", "|---|---|---|",
+          f"| poems | {_ours(d, 'poems')} (three classes, capped corpus) | "
           f"{d.get(t, *p, 'poems', 'model')}: accuracy {d.num(t, *p, 'poems', 'accuracy_pct', fmt='raw')}%, F1 "
           f"{d.num(t, *p, 'poems', 'f1', fmt='raw')}, {d.num(t, *p, 'poems', 'task', fmt='raw')} ({d.get(t, *p, 'poems', 'citation')}) |",
-          f"| etda | macro-F1 {d.num(t, 'models', 'classical', 'by_source', 'etda', 'macro_f1')}, accuracy "
-          f"{d.num(t, 'models', 'classical', 'by_source', 'etda', 'accuracy', fmt='pct')} (seven classes, no sympathy) | "
+          f"| etda | {_ours(d, 'etda')} (seven classes, no sympathy) | "
           f"{d.get(t, *p, 'etda', 'model')}: accuracy {d.num(t, *p, 'etda', 'accuracy_pct', fmt='raw')}%, "
           f"{d.num(t, *p, 'etda', 'task', fmt='raw')} ({d.get(t, *p, 'etda', 'citation')}) |",
-          f"| semeval | macro-F1 {d.num(t, 'models', 'classical', 'by_source', 'semeval', 'macro_f1')} over five labels, single-label "
-          f"subset | {d.num(t, *p, 'semeval', 'task', fmt='raw')}: Jaccard {d.num(t, *p, 'semeval', 'jaccard_pct', fmt='raw')}, macro-F1 "
+          f"| semeval | {_ours(d, 'semeval')} (macro-F1 over five labels, single-label subset) | "
+          f"{d.num(t, *p, 'semeval', 'task', fmt='raw')}: Jaccard {d.num(t, *p, 'semeval', 'jaccard_pct', fmt='raw')}, macro-F1 "
           f"{d.num(t, *p, 'semeval', 'macro_f1_pct', fmt='raw')} ({d.get(t, *p, 'semeval', 'citation')}); not comparable |", "",
           "Confusion matrices: `figures/fig06_confusion_global.png` (all test rows, one panel per final model) and "
           "`figures/fig07_confusion_by_source.png` (selected model, by source).", "",
@@ -267,6 +283,16 @@ def test_results(d: Doc) -> None:
           "Main confusions of the selected model (fig07): on ETDA, joy, sadness and surprise tweets are often predicted as anger or "
           "neutral; on poems, the three classes are confused with each other; surprise is the weakest class overall.", "")
     transformer(d)
+
+
+def _ours(d: Doc, source: str) -> str:
+    t = "test_metrics.json"
+    parts = []
+    for m in ("classical", "camelbert"):
+        if m in d.get(t, "models"):
+            parts.append(f"{MODEL_NAMES[m]}: macro-F1 {d.num(t, 'models', m, 'by_source', source, 'macro_f1')}, accuracy "
+                         f"{d.num(t, 'models', m, 'by_source', source, 'accuracy', fmt='pct')}")
+    return "; ".join(parts)
 
 
 def transformer(d: Doc) -> None:
@@ -281,11 +307,23 @@ def transformer(d: Doc) -> None:
     if d.has("transformer.json") and "camelbert" in d.get("test_metrics.json", "models"):
         f = "transformer.json"
         d.add(f"Fine-tuned on the train split on {d.get(f, 'gpu_name')}; kept epoch {d.num(f, 'kept_epoch', fmt='int')} "
-              f"(validation macro-F1 {d.num(f, 'kept_validation_macro_f1')}); training time {d.num(f, 'train_seconds', fmt='min')}.", "",
+              f"(validation macro-F1 {d.num(f, 'kept_validation_macro_f1')}); training time {d.num(f, 'train_seconds', fmt='min')}. "
+              f"Colab environment: Python {d.get(f, 'versions', 'python')}, torch {d.get(f, 'versions', 'torch')}, transformers "
+              f"{d.get(f, 'versions', 'transformers')}, fp16 {'on' if d.get(f, 'fp16') else 'off'}. The run's test uid hash "
+              + ("matches the local split (`" + d.get(f, 'test_uid_sha256')[:12] + "...` in both `transformer.json` and `split.json`), "
+                 "so it was evaluated on exactly the same test rows."
+                 if d.get(f, 'test_uid_sha256') == d.get('split.json', 'test_uid_sha256') else "DOES NOT match the local split.")
+              + " Unlike the classical final models, which were refit on train + validation, the transformer was trained on the train "
+              "split only (validation picks the epoch).", "",
               "| epoch | train loss | val macro-F1 | val accuracy |", "|---|---|---|---|")
         for i, _ in enumerate(d.get(f, "validation_curve")):
             d.add(f"| {d.num(f, 'validation_curve', i, 'epoch', fmt='int')} | {d.num(f, 'validation_curve', i, 'train_loss')} | "
                   f"{d.num(f, 'validation_curve', i, 'macro_f1')} | {d.num(f, 'validation_curve', i, 'accuracy', fmt='pct')} |")
+        curve = d.get(f, "validation_curve")
+        if d.get(f, "kept_epoch") == len(curve):
+            d.add("", "The kept epoch is the last of the planned three and validation macro-F1 was still rising slightly, so more "
+                      "epochs might help. This was not tried: the test results are now known, and changing the schedule after "
+                      "seeing them would break the test-set rule.")
         d.add("")
     else:
         status = d.get("test_metrics.json", "camelbert").get("status", "pending Colab run")
@@ -353,6 +391,7 @@ def shortcuts(d: Doc) -> None:
               f"{d.num(sh, *o, 'non_olympics', 'predicted_neutral', fmt='int')} of {d.num(sh, *o, 'non_olympics', 'rows', fmt='int')} other "
               f"tweets ({d.num(sh, *o, 'non_olympics', 'neutral_rate', fmt='pct')}). In practice the model's \"neutral\" means "
               "\"about the Olympics\".", "",
+          *_olympics_by_model(d),
           f"**Olympics ablation.** The diagnostic model was retrained on train without the "
           f"{d.num(sh, *ab, 'olympics_train_rows_removed', fmt='int')} ETDA Olympics tweets ("
           + (f"neutral training rows fall from {d.num(sh, *ab, 'neutral_train_rows_normal', fmt='int')} to "
@@ -374,6 +413,30 @@ def shortcuts(d: Doc) -> None:
           "between the two tweet sources. (3) Topic: the neutral class is learned as the Olympics topic; its test F1 "
           f"({d.num('test_metrics.json', 'models', 'classical', 'per_class', 'neutral', 'f1')}) measures topic detection, not neutrality. "
           "These tests show that these shortcuts exist; they do not give an exact share of the overall score that each one explains.", "")
+
+
+def _olympics_by_model(d: Doc) -> list:
+    t = "test_metrics.json"
+    if "olympics_neutral_rate_by_model" not in d.get(t):
+        return []
+    o = ("olympics_neutral_rate_by_model",)
+    lines = ["The same rates for every model (computed from each model's test predictions in `src/evaluate.py`):", "",
+             "| model | Olympics tweets predicted neutral | other tweets predicted neutral |", "|---|---|---|"]
+    for m in d.get(t, *o):
+        lines.append(f"| {MODEL_NAMES[m]} | {d.num(t, *o, m, 'olympics', 'predicted_neutral', fmt='int')} of "
+                     f"{d.num(t, *o, m, 'olympics', 'rows', fmt='int')} ({d.num(t, *o, m, 'olympics', 'neutral_rate', fmt='pct')}) | "
+                     f"{d.num(t, *o, m, 'non_olympics', 'predicted_neutral', fmt='int')} of "
+                     f"{d.num(t, *o, m, 'non_olympics', 'rows', fmt='int')} ({d.num(t, *o, m, 'non_olympics', 'neutral_rate', fmt='pct')}) |")
+    rates = d.get(t, *o)
+    if all(r["non_olympics"]["predicted_neutral"] == 0 for r in rates.values()):
+        note = "No model predicts neutral for an emotional ETDA tweet unless it is about the Olympics"
+        if "camelbert" in rates and all(rates["camelbert"]["olympics"]["neutral_rate"] < r["olympics"]["neutral_rate"]
+                                        for m, r in rates.items() if m != "camelbert"):
+            note += "; the transformer does so less often than the classical models, but the topic still drives its neutral class"
+        lines += ["", note + ".", ""]
+    else:
+        lines.append("")
+    return lines
 
 
 def explain(d: Doc) -> None:
@@ -438,9 +501,28 @@ def axis3(d: Doc) -> None:
                 d.num(f, 'test_performance', m, 'shared_label_f1_by_variety', v, l) for l in config.SHARED_LABELS) + " |")
     d.add("", "![fig10](figures/fig10_emotions_by_variety.png)", "",
           "The macro-F1 by variety are over different label sets (three labels for classical_msa, seven for egyptian, five for mixed_dialects), "
-          "so they do not rank the varieties by difficulty. On the shared labels, the Egyptian tweets have the lowest joy and sadness F1 "
-          "and the highest love F1 for both classical models; part of the ETDA joy and sadness errors go to anger and to the Olympics "
-          "\"neutral\" class (fig07).", "")
+          "so they do not rank the varieties by difficulty. " + _egyptian_claim(d) + " For the selected classical model, part of the ETDA joy and sadness errors go to anger and to "
+          "the Olympics \"neutral\" class (fig07).", "")
+
+
+def _egyptian_claim(d: Doc) -> str:
+    """Which models have Egyptian tweets lowest on joy and sadness and highest on love (checked, not assumed)."""
+    perf = d.get("axis3.json", "test_performance")
+    holds = []
+    for m, p in perf.items():
+        if m == "majority":
+            continue
+        f1 = p["shared_label_f1_by_variety"]
+        low = all(f1["egyptian"][l] == min(v[l] for v in f1.values()) for l in ("joy", "sadness"))
+        high = f1["egyptian"]["love"] == max(v["love"] for v in f1.values())
+        if low and high:
+            holds.append(MODEL_NAMES[m])
+    n = len([m for m in perf if m != "majority"])
+    if not holds:
+        return ""
+    who = "every model" if len(holds) == n else ", ".join(holds)
+    return (f"On the shared labels, the Egyptian tweets have the lowest joy and sadness F1 and the highest love F1 for {who} "
+            "(table above).")
 
 
 def demo(d: Doc) -> None:
@@ -467,6 +549,10 @@ def limitations(d: Doc) -> None:
           "- SemEval neutral and surprise have too few test tweets to measure; the SemEval macro-F1 covers five labels only.",
           "- Top anger features are political names and insults; the model will associate these names with anger in new text.",
           "- Long poems are truncated for the transformer; the classical models read whole poems.",
+          "- The transformer was trained once (one seed) on the train split only, for the planned three epochs; the classical final "
+          "models also saw the validation rows. Shortcut tests that need retraining (register and source classifiers, "
+          "leave-one-source-out, Olympics ablation) were run for the classical diagnostic model only; for the transformer only the "
+          "Olympics neutral rate, which reuses its test predictions, is available.",
           "- One split with one seed; no confidence intervals. Small differences, such as between the selected SVM and the "
           "interpretable LR, are within what another split could reverse.",
           "- The interpretable LR scored higher on test than the selected model; the selection was kept as made on validation.", "")
@@ -516,6 +602,10 @@ def reproduction(d: Doc) -> None:
             versions.append(f"{p}: not installed")
     d.add(f"Python {platform.python_version()} on {platform.system()}. Library versions:", "", "```", *versions, "```",
           "torch and transformers were installed (CPU build) only for the smoke test and the tokenizer statistics.", "")
+    if d.has("transformer.json"):
+        v = d.get("transformer.json", "versions")
+        d.add(f"The transformer ran on Colab ({d.get('transformer.json', 'gpu_name')}): Python {v['python']}, torch {v['torch']}, "
+              f"transformers {v['transformers']}, with pandas and scikit-learn pinned by the notebook to the local versions.", "")
     if TIMINGS_FILE.exists() and "run_all" in read_json(TIMINGS_FILE):
         t = read_json(TIMINGS_FILE)["run_all"]
         steps = ", ".join(f"{k} {v:.0f} s" for k, v in t["steps_seconds"].items())
