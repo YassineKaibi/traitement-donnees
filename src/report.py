@@ -564,7 +564,7 @@ def not_done(d: Doc) -> None:
     if not cam:
         d.add("- **M7 transformer not trained.** `torch.cuda.is_available()` is False on this machine (no NVIDIA GPU), and the plan "
               "forbids CPU training. `notebooks/transformer_colab.ipynb` is ready (ASCII JSON, `nbformat.validate` passes); it needs the "
-              "`phase23` branch to be pushed first. To check the code path, `python -m src.train_transformer --smoke DIR` was run on "
+              "code on the `main` branch of the GitHub repository. To check the code path, `python -m src.train_transformer --smoke DIR` was run on "
               "CPU with 64 train, 32 validation and 32 test rows for one epoch, writing only to a scratch directory; those outputs are "
               "not results and are not used anywhere. The notebook pins pandas and scikit-learn to the local versions and stops if "
               "Colab's test split hash differs from the local one.")
