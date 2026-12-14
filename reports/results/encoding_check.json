@@ -1,8 +1,13 @@
 {
-  "files_checked": 39,
+  "files_checked": 40,
   "all_ok": true,
   "failures": [],
   "files": [
+    {
+      "file": "README.md",
+      "rule": "starts with UTF-8 BOM",
+      "ok": true
+    },
     {
       "file": "app.py",
       "rule": "starts with UTF-8 BOM",

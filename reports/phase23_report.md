@@ -365,7 +365,7 @@ Last `run_all` runtime (CPU, no transformer): 7.8 min (M1 split 2 s, M3 classica
 
 Reproducibility: `run_all` was run twice (8.4 min and 7.8 min); the 16 result files (JSON and CSV in `results/`, excluding determinism.json, encoding_check.json, timings.json) were byte-identical.
 
-Encoding check (`python -m src.checks encoding`): 39 created or generated files checked (.py/.md/.csv/.txt start with the UTF-8 BOM, .ipynb is pure ASCII and validates, result .json files have no BOM and parse); all pass.
+Encoding check (`python -m src.checks encoding`): 40 created or generated files checked (.py/.md/.csv/.txt start with the UTF-8 BOM, .ipynb is pure ASCII and validates, result .json files have no BOM and parse); all pass.
 
 ## Appendix A. Numbers manifest
 
